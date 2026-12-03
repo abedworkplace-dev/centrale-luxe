@@ -104,17 +104,18 @@ export default function Header() {
 
                         <div className="cl-icons">
                             <div className="cl-icon-wrap">
-                                <Link to="/wishlist">
+                                <Link to="/wishlist" aria-label="Favoris">
                                     <CiHeart className='i' />
                                     <span className="cl-badge">{wishlistCount}</span>
                                 </Link>
                             </div>
                             <div className="cl-icon-wrap">
-                                <Link to="/panier">
+                                <Link to="/panier" aria-label="Panier">
                                     <CiShoppingBasket className='i' />
                                     <span className="cl-badge">{cartCount}</span>
                                 </Link>
                             </div>
+                            
                         </div>
                     </nav>
                 </div>

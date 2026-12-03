@@ -4,6 +4,7 @@ import { CiShoppingBasket, CiHeart } from "react-icons/ci";
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi";
 import { FaQuoteRight } from "react-icons/fa";
 import { FiEye, FiFeather, FiShield, FiTruck, FiRefreshCw, FiLock } from 'react-icons/fi';
+import { FiArrowRight, FiArrowDown } from 'react-icons/fi';
 import { FaCheck } from "react-icons/fa6";
 import watchGold from "./assets/images/02.png"
 import watchSilver from "./assets/images/01.png"
@@ -12,9 +13,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Link, useNavigate } from 'react-router-dom';
 import { BsShieldCheck, BsTruck, BsHeadset, BsGem, BsArrowRight, BsPlayCircle, BsPeople, BsGeoAlt } from "react-icons/bs";
-import { FiArrowRight } from 'react-icons/fi';
 import { FaHeart } from "react-icons/fa";
 import SEO from './seo';
+
 
 // Redux
 import { useSelector, useDispatch } from 'react-redux';
@@ -99,78 +100,73 @@ function Home() {
                 description="Central Luxe vous propose des montres façonnées avec des matériaux soignés, alliant élégance intemporelle et précision horlogère. Livraison partout au Bénin."
             />
 
-            <div className="cl-hero">
+            <section className="cl-hero">
+                {/* Vidéo en arrière-plan (garde "/hero-video.mp4" si tu l'as mise en local) */}
+                <video
+                    className="cl-hero-video"
+                    src="https://www.pexels.com/download/video/7426425/"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                />
+
+                {/* Voile sombre progressif de gauche à droite */}
+                <div className="cl-hero-horizon" aria-hidden="true" />
+
                 <div className="container cl-hero-inner">
-                    <div className="cl-hero-text">
-                        <h1 className="cl-hero-title">Chronos <span>Élégance</span></h1>
-                        <p className="cl-hero-sub">
-                            Des montres façonnées avec des matériaux soignés, alliant élégance intemporelle et précision horlogère pour accompagner chaque instant de votre journée.
-                        </p>
+                    <div className="cl-hero-left">
+                        <h1 className="cl-hero-bright-title">
+                            Sublimez 
+                            Le <span className="cl-hero-gold-word">Temps</span>
+                        </h1>
 
-                        <div className="cl-hero-colors">
-                            <span className="cl-colors-label">Couleurs Disponibles</span>
-                            <div className="cl-colors-row">
-                                {colors.map((c, index) => (
-                                    <button
-                                        key={c.id}
-                                        className={`cl-color-dot ${selectedIndex === index ? 'active' : ''}`}
-                                        style={{ backgroundColor: c.hex }}
-                                        onClick={() => heroSwiperRef.current?.slideToLoop(index)}
-                                        aria-label={c.id}
-                                    />
-                                ))}
+                        <p>Découvrez notre collection de montres de luxe, alliant précision, élégance et raffinement. <br /> Trouvez la montre qui reflète votre style et affirme votre personnalité</p>
+
+                        {/* Les 3 petites cards alignées proprement en bas à gauche */}
+                        <div className="cl-hero-badges">
+                            <div className="cl-hero-glass-badge">
+                                <span className="cl-hero-glass-icon"><BsPeople /></span>
+                                <div>
+                                    <strong>+600</strong>
+                                    <small>Clients satisfaits</small>
+                                </div>
+                            </div>
+
+                            <div className="cl-hero-glass-badge">
+                                <span className="cl-hero-glass-icon"><BsShieldCheck /></span>
+                                <div>
+                                    <strong>2 ANS</strong>
+                                    <small>Garantie certifiée</small>
+                                </div>
+                            </div>
+
+                            <div className="cl-hero-glass-badge">
+                                <span className="cl-hero-glass-icon"><BsTruck /></span>
+                                <div>
+                                    <strong>100%</strong>
+                                    <small>Livraison offerte</small>
+                                </div>
                             </div>
                         </div>
-
-                        <div className="cl-hero-actions">
-                            <Link to="/boutique" className="btn-primary">
-                                Découvrir la collection
-                                <span><FiArrowRight /></span>
-                            </Link>
-                            <div className="cl-hero-price">
-                                <span>À partir de</span>
-                                <strong>12 000 XOF</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="cl-hero-watch">
-                        <Swiper
-                            modules={[Autoplay, Pagination]}
-                            onSwiper={(s) => (heroSwiperRef.current = s)}
-                            onRealIndexChange={(s) => setSelectedIndex(s.realIndex)}
-                            initialSlide={1}
-                            slidesPerView={1}
-                            loop
-                            speed={800}
-                            autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-                            className="cl-hero-swiper"
-                        >
-                            {colors.map((c) => (
-                                <SwiperSlide key={c.id} className="cl-hero-slide">
-                                    <img src={c.img} alt="Montre de luxe" className="cl-watch-img" />
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
-                    </div>
-
-                    <div className="cl-hero-features">
-                        {features.map((f) => (
-                            <div className="cl-feature-item" key={f}>
-                                <span className="cl-feature-dot">
-                                    <FaCheck className='i' />
-                                </span>
-                                {f}
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="cl-hero-arrows">
-                        <button className="cl-arrow-btn" onClick={goPrev}><HiOutlineChevronLeft /></button>
-                        <button className="cl-arrow-btn" onClick={goNext}><HiOutlineChevronRight /></button>
+                        <Link to="/boutique" className="cl-hero-outline-btn">
+                            <span>Découvrir notre collection</span>
+                            <FiArrowRight />
+                        </Link>
                     </div>
                 </div>
-            </div>
+                {/* Bouton de scroll vers le bas */}
+                {/*
+                <button
+                    type="button"
+                    className="cl-hero-scroll-btn"
+                    onClick={() => document.getElementById('pillars')?.scrollIntoView({ behavior: 'smooth' })}
+                    aria-label="Défiler vers le bas"
+                >
+                    <FiArrowDown />
+                </button>
+                */}
+            </section>
 
             <section className="cl-pillars">
                 <div className="container cl-pillars-inner">
