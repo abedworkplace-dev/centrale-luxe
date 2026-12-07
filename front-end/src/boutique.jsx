@@ -139,23 +139,41 @@ export default function Boutique() {
                                 onClick={() => handleProductClick(p.id)}
                             >
                                 <div className="cl-product-img-wrap">
-                                    {p.isNew && <span className="cl-product-badge">New</span>}
+                                    <div className="cl-product-cutout">
+                                        <span className={`cl-product-badge ${p.stock === false ? 'is-out' : ''}`}>
+                                            {p.stock === false ? 'Épuisé' : p.isNew ? 'Nouveau' : 'En stock'}
+                                        </span>
+                                    </div>
+
                                     <button
                                         type="button"
-                                        className="cl-product-heart"
+                                        className={`cl-product-heart ${isItemInWishlist(p.id) ? 'is-active' : ''}`}
                                         onClick={(e) => {
-                                            e.stopPropagation(); // Évite la redirection au clic sur le cœur
+                                            e.stopPropagation();
                                             dispatch(toggleWishlist(p));
                                         }}
                                         aria-label={isItemInWishlist(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
                                     >
                                         {isItemInWishlist(p.id) ? (
-                                            <FaHeart className="i" style={{ color: '#c87d08' }} />
+                                            <FaHeart className="i" />
                                         ) : (
                                             <CiHeart className="i" />
                                         )}
                                     </button>
+
                                     <img src={p.img} alt={p.name} className="cl-product-img" />
+
+                                    <button
+                                        type="button"
+                                        className="cl-product-cart-btn"
+                                        aria-label="Ajouter au panier"
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            dispatch(addToCart(p));
+                                        }}
+                                    >
+                                        <CiShoppingBasket className="i" />
+                                    </button>
                                 </div>
 
                                 <div className="cl-product-info">
@@ -163,30 +181,6 @@ export default function Boutique() {
                                     <span className="cl-product-price">
                                         {typeof p.price === 'number' ? p.price.toLocaleString('fr-FR') : p.price} XOF
                                     </span>
-
-                                    <div className="cl-product-actions">
-                                        <button
-                                            type="button"
-                                            className="cl-product-discover"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleProductClick(p.id);
-                                            }}
-                                        >
-                                            Découvrir
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="cl-product-cart-btn"
-                                            aria-label="Ajouter au panier"
-                                            onClick={(e) => {
-                                                e.stopPropagation(); // Évite la redirection au clic panier
-                                                dispatch(addToCart(p));
-                                            }}
-                                        >
-                                            <CiShoppingBasket className="i" />
-                                        </button>
-                                    </div>
                                 </div>
                             </div>
                         ))}

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import { CiShoppingBasket, CiHeart } from "react-icons/ci";
 import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi";
-import { FaQuoteRight } from "react-icons/fa";
+
 import { FiEye, FiFeather, FiShield, FiTruck, FiRefreshCw, FiLock } from 'react-icons/fi';
 import { FiArrowRight, FiArrowDown } from 'react-icons/fi';
 import { FaCheck } from "react-icons/fa6";
@@ -13,8 +13,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { Link, useNavigate } from 'react-router-dom';
 import { BsShieldCheck, BsTruck, BsHeadset, BsGem, BsArrowRight, BsPlayCircle, BsPeople, BsGeoAlt } from "react-icons/bs";
-import { FaHeart } from "react-icons/fa";
+import { HiArrowTurnDownRight } from "react-icons/hi2";
 import SEO from './seo';
+import { FaQuoteRight, FaHeart, FaRegHandshake } from "react-icons/fa";
+import { LuWatch, LuAward, LuPackageCheck, LuGift, LuClock, LuShoppingBag, LuRefreshCw } from "react-icons/lu";
 
 
 // Redux
@@ -117,7 +119,7 @@ function Home() {
                 <div className="container cl-hero-inner">
                     <div className="cl-hero-left">
                         <h1 className="cl-hero-bright-title">
-                            Sublimez 
+                            Sublimez
                             Le <span className="cl-hero-gold-word">Temps</span>
                         </h1>
 
@@ -168,166 +170,39 @@ function Home() {
                 */}
             </section>
 
-            <section className="cl-pillars">
-                <div className="container cl-pillars-inner">
-                    <div className="cl-pillar-item">
-                        <FiEye className="cl-pillar-bg-icon" />
-                        <span className="cl-pillar-icon">
-                            <FiEye className='i' />
-                        </span>
-                        <div>
-                            <h3 className="cl-pillar-title">Un style qui vous distingue</h3>
-                            <p className="cl-pillar-text">
-                                Portez une montre qui attire les regards et affirme votre personnalité, jour après jour.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="cl-pillar-item">
-                        <FiFeather className="cl-pillar-bg-icon" />
-                        <span className="cl-pillar-icon">
-                            <FiFeather className='i' />
-                        </span>
-                        <div>
-                            <h3 className="cl-pillar-title">Une qualité qui dure</h3>
-                            <p className="cl-pillar-text">
-                                Matériaux nobles, finitions soignées , un objet pensé pour vous accompagner des années, pas des mois.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="cl-pillar-item">
-                        <FiShield className="cl-pillar-bg-icon" />
-                        <span className="cl-pillar-icon">
-                            <FiShield className='i' />
-                        </span>
-                        <div>
-                            <h3 className="cl-pillar-title">Un choix sans risque</h3>
-                            <p className="cl-pillar-text">
-                                Authenticité garantie, paiement sécurisé, service client réactif , achetez l'esprit tranquille.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section className="cl-about">
-                <div className="container">
-                    {/* ===== Rangée 1 : texte à gauche, image à droite ===== */}
-                    <div className="cl-ab-row">
-                        <div className="cl-ab-text">
-                            <h1 className="cl-section-title">Notre maison</h1>
-                            <h2 className="cl-section-sub-title">
-                                Le style et la qualité,
-                                <span>au juste prix</span>
-                            </h2>
-                            <p className="cl-ab-desc">
-                                Central Luxe est née d'une conviction simple : porter une belle montre ne
-                                devrait pas être un privilège. Nous choisissons chaque modèle pour son
-                                allure, son confort et sa tenue dans le temps, puis nous vous le proposons
-                                au juste prix, sans intermédiaire.
-                            </p>
-
-                            <ul className="cl-ab-features">
-                                <li><span className="cl-ab-icon"><BsGem /></span><span>Design<br />soigné</span></li>
-                                <li><span className="cl-ab-icon"><BsTruck /></span><span>Livraison<br />gratuite</span></li>
-                                <li><span className="cl-ab-icon"><BsHeadset /></span><span>Service<br />client</span></li>
-                                <li><span className="cl-ab-icon"><BsShieldCheck /></span><span>Qualité<br />garantie</span></li>
-                            </ul>
-                        </div>
-
-                        <div className="cl-ab-media cl-ab-media-right">
-                            <img src="https://debbijoux.com/wp-content/uploads/image_webpf28mGs.webp" alt="Central Luxe" />
-                            <Link to="/boutique" className="btn-primary cl-ab-pill">
-                                Collection Premium
-                                <span><FiArrowRight /></span>
-                            </Link>
-                        </div>
-                    </div>
-
-                    <hr className="cl-ab-divider" />
-
-                    {/* ===== Rangée 2 : image à gauche, texte à droite ===== */}
-                    <div className="cl-ab-row">
-                        <div className="cl-ab-media cl-ab-media-left">
-                            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200" alt="Notre sélection" />
-                            <div className="cl-ab-badge">
-                                <BsShieldCheck />
-                                <div>
-                                    <strong>Pièces authentiques</strong>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="cl-ab-text">
-                            <h1 className="cl-section-title">Notre sélection</h1>
-                            <h2 className="cl-section-sub-title">
-                                Une sélection exigeante,
-                                <span>en toute transparence</span>
-                            </h2>
-                            <p className="cl-ab-desc">
-                                Nous parcourons le marché pour retenir des modèles qui allient design intemporel,
-                                matériaux soignés et fiabilité au quotidien. Plus de 600 clients nous font déjà
-                                confiance : la confiance se construit avec de la rigueur, pas avec de belles promesses.
-                            </p>
-
-                            <div className="cl-ab-actions">
-                                <Link to="/boutique" className="btn-secondary">
-                                    Voir la collection
-                                    <span><FiArrowRight /></span>
-                                </Link>
-
-                                {/* Ancre avec défilement fluide vers #avis */}
-                                <a
-                                    href="#avis"
-                                    onClick={(e) => scrollToSection(e, 'avis')}
-                                    className="cl-ab-link"
-                                >
-                                    <BsPlayCircle /> Découvrir notre univers
-                                </a>
-                            </div>
-
-                            <div className="cl-ab-stats">
-                                <div className="cl-ab-stat">
-                                    <BsPeople />
-                                    <div><strong>+600</strong><small>Clients satisfaits</small></div>
-                                </div>
-                                <div className="cl-ab-stat">
-                                    <BsShieldCheck />
-                                    <div><strong>100%</strong><small>Pièces authentiques</small></div>
-                                </div>
-                                <div className="cl-ab-stat">
-                                    <BsGeoAlt />
-                                    <div><strong>Partout</strong><small>au Bénin</small></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section className="cl-collection">
                 <div className="container">
-                    <div className="cl-section-head">
-                        <h1 className="cl-section-title">Notre collection</h1>
-                        <h2 className="cl-section-sub-title">
-                            Trouvez la montre
-                            <span>qui vous ressemble</span>
-                        </h2>
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">01</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Notre collection</h2>
+
+                        </div>
+                        <Link to="/boutique" className="cl-sec-link">
+                            Tout voir <HiArrowTurnDownRight />
+                        </Link>
                     </div>
 
+
+
+
                     <div className="cl-collection-grid">
-                        {products.slice(0, 4).map((p) => (
+                        {products.slice(0, 6).map((p) => (
                             <div
                                 className="cl-product-card"
                                 key={p.id}
                                 onClick={() => handleProductClick(p.id)}
                             >
                                 <div className="cl-product-img-wrap">
-                                    {p.isNew && <span className="cl-product-badge">New</span>}
+                                    <div className="cl-product-cutout">
+                                        <span className={`cl-product-badge ${p.stock === false ? 'is-out' : ''}`}>
+                                            {p.stock === false ? 'Épuisé' : p.isNew ? 'Nouveau' : 'En stock'}
+                                        </span>
+                                    </div>
+
                                     <button
                                         type="button"
-                                        className="cl-product-heart"
+                                        className={`cl-product-heart ${isItemInWishlist(p.id) ? 'is-active' : ''}`}
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             dispatch(toggleWishlist(p));
@@ -335,41 +210,33 @@ function Home() {
                                         aria-label={isItemInWishlist(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
                                     >
                                         {isItemInWishlist(p.id) ? (
-                                            <FaHeart style={{ fontSize: '18px', color: '#c87d08' }} />
+                                            <FaHeart className="i" />
                                         ) : (
                                             <CiHeart className="i" />
                                         )}
                                     </button>
+
                                     <img src={p.img} alt={p.name} className="cl-product-img" />
+
+                                    <button
+                                        type="button"
+                                        className="cl-product-cart-btn"
+                                        aria-label="Ajouter au panier"
+                                        disabled={p.stock === false}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            dispatch(addToCart(p));
+                                        }}
+                                    >
+                                        <CiShoppingBasket className="i" />
+                                    </button>
                                 </div>
 
                                 <div className="cl-product-info">
                                     <h3 className="cl-product-name">{p.name}</h3>
-                                    <span className="cl-product-price">{p.price.toLocaleString('fr-FR')} XOF</span>
-
-                                    <div className="cl-product-actions">
-                                        <button
-                                            type="button"
-                                            className="cl-product-discover"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                handleProductClick(p.id);
-                                            }}
-                                        >
-                                            Découvrir
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="cl-product-cart-btn"
-                                            aria-label="Ajouter au panier"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                dispatch(addToCart(p));
-                                            }}
-                                        >
-                                            <CiShoppingBasket className="i" />
-                                        </button>
-                                    </div>
+                                    <span className="cl-product-price">
+                                        {typeof p.price === 'number' ? p.price.toLocaleString('fr-FR') : p.price} XOF
+                                    </span>
                                 </div>
                             </div>
                         ))}
@@ -384,7 +251,163 @@ function Home() {
                 </div>
             </section>
 
-            {/* Section cible de l'ancre */}
+            <section className="cl-maison">
+                <div className="container">
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">02</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Notre maison</h2>
+                        </div>
+                    </div>
+
+                    {/* L'image et le contenu commencent uniquement SOUS .cl-sec-head */}
+                    <div className="cl-maison-stage">
+                        <div className="cl-maison-backdrop" aria-hidden="true">
+                            <div
+                                className="cl-maison-bg"
+                                style={{
+                                    backgroundImage:
+                                        "url('/erasebg-transformed.png')",
+                                }}
+                            />
+                            <span className="cl-maison-orbit" />
+                        </div>
+
+                        <div className="cl-maison-left">
+                            <h3 className="cl-maison-title">
+                                Le style et la qualité,
+                                <span> au juste prix</span>
+                            </h3>
+
+                            <p className="cl-maison-desc">
+                                Central Luxe est née d’une conviction simple : porter une belle montre ne devrait pas être un privilège. Nous sélectionnons chaque modèle pour son allure, sa fiabilité et sa tenue dans le temps, sans intermédiaire.
+                            </p>
+
+                            <ul className="cl-maison-list">
+                                <li>
+                                    <span className="cl-maison-icon-box">
+                                        <LuWatch strokeWidth={1.4} />
+                                    </span>
+                                    <div className="cl-maison-item-text">
+                                        <strong>Un style affirmé</strong>
+                                        <span>qui attire les regards</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span className="cl-maison-icon-box">
+                                        <LuAward strokeWidth={1.4} />
+                                    </span>
+                                    <div className="cl-maison-item-text">
+                                        <strong>Matériaux nobles</strong>
+                                        <span>&amp; finitions contrôlées</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span className="cl-maison-icon-box">
+                                        <LuPackageCheck strokeWidth={1.4} />
+                                    </span>
+                                    <div className="cl-maison-item-text">
+                                        <strong>Livraison offerte</strong>
+                                        <span>garantie 2 ans au Bénin</span>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <Link to="/boutique" className="btn-secondary">
+                                Découvrir la boutique
+                                <span><FiArrowRight /></span>
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="cl-fidelite">
+                <div className="container">
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">01</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Central Luxe <span>Fidélité</span></h2>
+                        </div>
+                    </div>
+
+                    {/* En-tête de la section */}
+                    <div className="cl-fidelite-head">
+
+                        <h3 className="cl-fidelite-title">
+                            Votre fidélité mérite <span>davantage.</span>
+                        </h3>
+
+                    </div>
+
+                    {/* Scène centrale : personne joyeuse au milieu + 4 cards étapes flottantes */}
+                    <div className="cl-fidelite-stage">
+                        <div className="cl-fidelite-center" aria-hidden="true">
+                            <span className="cl-fid-sparks cl-fid-sparks--left" />
+                            <span className="cl-fid-sparks cl-fid-sparks--right" />
+                            <div
+                                className="cl-fidelite-img"
+                                style={{
+                                    backgroundImage:
+                                        "url('/photo-1661860971963-e799df217d9f .png')",
+                                }}
+                            />
+                        </div>
+
+                        {/* Étape 1 : Haut gauche */}
+                        <div className="cl-fid-card cl-fid-card--1">
+                            <span className="cl-fid-icon"><LuGift strokeWidth={1.5} /></span>
+                            <div className="cl-fid-body">
+
+                                <strong>Code promo offert</strong>
+                                <p>Recevez automatiquement votre code personnel après votre 1re commande.</p>
+                            </div>
+                        </div>
+
+                        {/* Étape 2 : Haut droit */}
+                        <div className="cl-fid-card cl-fid-card--2">
+                            <span className="cl-fid-icon"><LuClock strokeWidth={1.5} /></span>
+                            <div className="cl-fid-body">
+
+                                <strong>Utilisable sous 30 jours</strong>
+                                <p>Profitez de votre remise dès votre prochaine montre sur la boutique.</p>
+                            </div>
+                        </div>
+
+                        {/* Étape 3 : Bas gauche */}
+                        <div className="cl-fid-card cl-fid-card--3">
+                            <span className="cl-fid-icon"><LuShoppingBag strokeWidth={1.5} /></span>
+                            <div className="cl-fid-body">
+
+                                <strong>Fidélité récompensée</strong>
+                                <p>Réalisez 2 achats pendant la validité pour débloquer un nouvel avantage.</p>
+                            </div>
+                        </div>
+
+                        {/* Étape 4 : Bas droit */}
+                        <div className="cl-fid-card cl-fid-card--4">
+                            <span className="cl-fid-icon"><LuRefreshCw strokeWidth={1.5} /></span>
+                            <div className="cl-fid-body">
+
+                                <strong>Privilèges continus</strong>
+                                <p>Un nouveau code est généré automatiquement à chaque nouveau palier.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Bouton noir sur fond blanc + règle discrète */}
+                    <div className="cl-fidelite-foot">
+                        <Link to="/boutique" className="btn-secondary">
+                            Découvrir mon avantage
+                            <span><FiArrowRight /></span>
+                        </Link>
+                    </div>
+                </div>
+            </section>
+
+
+
+            {/* Section cible de l'ancre 
             <section className="cl-testimonials" id="avis">
                 <div className="container">
                     <div className="cl-section-head center">
@@ -592,7 +615,7 @@ function Home() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section>*/}
         </div>
     );
 }

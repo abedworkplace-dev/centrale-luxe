@@ -10,82 +10,78 @@ body {
   margin: 0 auto;
 }
 
-.btn-primary {
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  background: #ffffff;
-  border-radius: 999px;
-  padding: 5px 8px 5px 28px;
-  
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: black;
-  text-decoration: none;
-  transition: border-color 250ms ease;
-}
-
-
-.btn-primary svg {
-  font-size: 18px;
-  transition: transform 250ms ease;
-}
-
-.btn-primary:hover svg {
-  transform: rotate(-45deg);
-}
-
-.btn-primary span {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: black;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 250ms ease, color 250ms ease;
-}
-
+/* ===== Boutons Primary (blanc) & Secondary (noir) ===== */
+.btn-primary,
 .btn-secondary {
   width: fit-content;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
-  background: #c87d08;
   border-radius: 999px;
-  padding: 5px 8px 5px 28px;
-  
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: #fff;
+  padding: 6px 6px 6px 26px;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  line-height: 1;
   text-decoration: none;
-  transition: background 250ms ease, border-color 250ms ease;
+  cursor: pointer;
+  transition: border-color 250ms ease, transform 220ms ease;
 }
 
-
-.btn-secondary svg {
-  font-size: 18px;
-  transition: transform 250ms ease;
-}
-
-.btn-secondary:hover svg {
-  transform: rotate(-45deg);
-}
-
+.btn-primary span,
 .btn-secondary span {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #000;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 250ms ease, color 250ms ease;
+}
+
+.btn-primary svg,
+.btn-secondary svg {
+  display: block;
+  font-size: 17px;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Primary : blanc */
+.btn-primary {
+  background: #ffffff;
+  border: 1px solid rgba(20, 18, 16, 0.12);
+  color: #141210;
+}
+
+.btn-primary span {
+  background: #141210;
+  color: #ffffff;
+}
+
+/* Secondary : noir */
+.btn-secondary {
+  background: #141210;
+  border: 1px solid #141210;
+  color: #ffffff;
+}
+
+.btn-secondary span {
+  background: #ffffff;
+  color: #141210;
+}
+
+
+.btn-primary:hover svg,
+.btn-secondary:hover svg {
+  transform: rotate(-45deg);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.98);
 }
 
 
@@ -96,7 +92,7 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   margin: 0;
-  
+
   color: #111;
   /* fallback */
   background: linear-gradient(90deg, #111111 0%, #2a2118 45%, #d98a0b 100%);
@@ -106,7 +102,7 @@ body {
 }
 
 .cl-section-sub-title {
-  
+
   font-size: 30px;
   line-height: 35px;
   font-weight: 500;
@@ -287,14 +283,14 @@ header.cl-header-open {
 }
 
 .cl-mobile-num {
-  
+
   font-size: 12px;
   letter-spacing: 2px;
   color: #c87d08;
 }
 
 .cl-mobile-label {
-  
+
   font-size: 28px;
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -317,7 +313,7 @@ header.cl-header-open {
   border-radius: 6px;
   color: black;
   text-decoration: none;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -438,7 +434,7 @@ header.cl-header-open {
   color: white;
   font-size: 10px;
   font-weight: 600;
-  
+
   line-height: 16px;
   text-align: center;
   border-radius: 999px;
@@ -475,19 +471,15 @@ header.cl-header-open {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(8, 6, 4, 0.88) 0%,
       rgba(8, 6, 4, 0.68) 42%,
       rgba(8, 6, 4, 0.22) 72%,
-      rgba(8, 6, 4, 0.06) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(8, 6, 4, 0.06) 100%),
+    linear-gradient(180deg,
       rgba(8, 6, 4, 0.5) 0%,
       transparent 22%,
-      rgba(8, 6, 4, 0.82) 100%
-    );
+      rgba(8, 6, 4, 0.82) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -600,7 +592,7 @@ header.cl-header-open {
 
 .cl-hero-glass-badge strong {
   display: block;
-  
+
   font-size: 20px;
   font-weight: 700;
   line-height: 1.1;
@@ -610,7 +602,7 @@ header.cl-header-open {
 .cl-hero-glass-badge small {
   display: block;
   margin-top: 4px;
-  
+
   font-size: 10px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -652,9 +644,12 @@ header.cl-header-open {
 }
 
 @keyframes cl-scroll-bounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(-2px);
   }
+
   50% {
     transform: translateY(3px);
   }
@@ -665,7 +660,8 @@ header.cl-header-open {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 85; /* En dessous du menu mobile (90) et des modals (9999) */
+  z-index: 85;
+  /* En dessous du menu mobile (90) et des modals (9999) */
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -677,7 +673,7 @@ header.cl-header-open {
   border: 1px solid rgba(200, 125, 8, 0.45);
   color: #ffffff;
   text-decoration: none;
-  
+
   font-size: 13.5px;
   font-weight: 500;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
@@ -838,7 +834,7 @@ header.cl-header-open {
   line-height: 25px;
   color: black;
   margin-bottom: 20px;
-  
+
   margin: 0;
 }
 
@@ -846,7 +842,7 @@ header.cl-header-open {
   font-size: 16px;
   line-height: 26px;
   color: rgb(0, 0, 0, 0.8);
-  
+
 }
 
 /*@media (max-width: 768px) {
@@ -880,7 +876,7 @@ header.cl-header-open {
 
 /* ===== Texte ===== */
 .cl-ab-title {
-  
+
   font-size: 30px;
   line-height: 1.2;
   font-weight: 500;
@@ -896,7 +892,7 @@ header.cl-header-open {
   font-size: 18px;
   line-height: 26px;
   color: rgb(0, 0, 0, 1);
-  
+
 }
 
 /* ===== Features (rangée 1) ===== */
@@ -916,7 +912,7 @@ header.cl-header-open {
   gap: 12px;
   padding: 0 26px;
   text-align: center;
-  
+
   font-size: 13px;
   color: black;
 }
@@ -985,7 +981,7 @@ header.cl-header-open {
 }
 
 .cl-ab-tagline small {
-  
+
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 3px;
@@ -994,7 +990,7 @@ header.cl-header-open {
 }
 
 .cl-ab-tagline strong {
-  
+
   font-size: 20px;
   font-weight: 600;
   color: #c87d08;
@@ -1030,7 +1026,7 @@ header.cl-header-open {
 
 .cl-ab-badge strong {
   display: block;
-  
+
 }
 
 .cl-ab-badge strong {
@@ -1058,7 +1054,7 @@ header.cl-header-open {
   align-items: center;
   gap: 10px;
   padding: 6px 0;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -1108,7 +1104,7 @@ header.cl-header-open {
 
 .cl-ab-stat strong {
   display: block;
-  
+
   font-size: 15px;
   font-weight: 600;
   color: black;
@@ -1116,7 +1112,7 @@ header.cl-header-open {
 
 .cl-ab-stat small {
   display: block;
-  
+
   font-size: 13px;
   color: rgb(0, 0, 0, 0.5);
   margin-top: 3px;
@@ -1194,7 +1190,7 @@ header.cl-header-open {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #8a8680;
-  
+
   margin-bottom: 24px;
 }
 
@@ -1271,7 +1267,7 @@ header.cl-header-open {
 }
 
 .cl-reassurance-title {
-  
+
   font-size: 17px;
   font-weight: 600;
   color: #f7f4ef;
@@ -1328,138 +1324,185 @@ header.cl-header-open {
 
 
 
-
 .cl-collection-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  row-gap: 48px;
 }
 
 .cl-product-card {
   position: relative;
-  background: #F7F4EF;
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-  padding: 10px 0px 20px 0px;
+  background: transparent;
   cursor: pointer;
 }
 
 .cl-product-img-wrap {
   position: relative;
   width: 100%;
-  background: #F7F4EF;
-  border-radius: 12px;
+  height: 400px;
+  background: #f2f1ed;
+  border-radius: 18px;
   overflow: hidden;
-  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cl-product-img {
-  width: 80%;
-  height: 80%;
+  width: 60%;
+  height: 60%;
   object-fit: contain;
-  padding: 20px 12px;
   display: block;
-  margin: auto;
+  transition: transform 350ms ease;
+}
+
+.cl-product-card:hover .cl-product-img {
+  transform: scale(1.05);
+}
+
+/* Encoche concave en haut à droite pour le badge */
+.cl-product-cutout {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  background: #ffffff;
+  padding: 0 0 10px 10px;
+  border-bottom-left-radius: 22px;
+}
+
+.cl-product-cutout::before,
+.cl-product-cutout::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  background: radial-gradient(circle at 0 100%, transparent 18px, #ffffff 18.5px);
+}
+
+.cl-product-cutout::before {
+  top: 0;
+  right: 100%;
+}
+
+.cl-product-cutout::after {
+  top: 100%;
+  right: 0;
 }
 
 .cl-product-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+  display: inline-block;
   background: black;
-  color: #fff;
+  color: #ffffff;
   font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-  z-index: 1;
-  
+  font-weight: 200;
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
+.cl-product-badge.is-out {
+  background: #4a4845;
+}
+
+/* Bouton favoris discret (visible au survol ou si déjà actif) */
 .cl-product-heart {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 1;
-  background: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 220ms ease, transform 220ms ease, background 220ms ease;
+}
+
+.cl-product-card:hover .cl-product-heart,
+.cl-product-heart.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .cl-product-heart .i {
-  font-size: 22px !important;
-  color: black;
+  font-size: 19px !important;
+  color: #111111;
 }
 
+.cl-product-heart.is-active .i {
+  font-size: 16px !important;
+  color: #c87d08;
+}
+
+/* Bouton ajout rapide panier (visible au survol) */
+.cl-product-cart-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms ease, transform 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.cl-product-card:hover .cl-product-cart-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cl-product-cart-btn:hover {
+  background: #c87d08;
+  border-color: #c87d08;
+  color: #ffffff;
+}
+
+.cl-product-cart-btn .i {
+  font-size: 20px;
+  color: inherit;
+}
+
+/* Infos produit sous l'image */
 .cl-product-info {
-  padding: 16px;
+  padding: 16px 2px 0;
 }
 
 .cl-product-name {
   font-size: 15px;
-  color: black;
-  
-  margin: 0 0 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  line-height: 1.35;
+  color: #111111;
+  margin: 0 0 6px;
 }
 
 .cl-product-price {
   display: block;
-  font-size: 16px;
-  font-weight: 300;
-  color: #000;
-  margin-bottom: 10px;
-  
-}
-
-.cl-product-discover {
-  display: inline-block;
-  text-decoration: none;
-  margin-top: 8px;
-  padding: 8px 24px;
-  border: 1px solid black;
-  background: black;
-  color: #F7F4EF;
-  font-size: 13px;
-  
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-
-.cl-product-actions {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.cl-product-discover {
-  margin-top: 0;
-}
-
-.cl-product-cart-btn {
-  position: static;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #c87d08;
-  background: #c87d08;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 250ms ease, color 250ms ease;
-  margin-bottom: -20px;
-}
-
-.cl-product-cart-btn .i {
-  font-size: 22px;
-  color: white;
+  font-size: 15px;
+  font-weight: 400;
+  color: #333333;
+  margin: 0;
 }
 
 .cl-pagination {
@@ -1483,7 +1526,7 @@ header.cl-header-open {
   font-size: 13px;
   cursor: pointer;
   transition: all 0.25s ease;
-  
+
 }
 
 
@@ -1568,7 +1611,7 @@ header.cl-header-open {
   color: black;
   line-height: 28px;
   letter-spacing: -0.36px;
-  
+
   margin: 0 0 28px;
   flex-grow: 1;
 }
@@ -1629,7 +1672,7 @@ header.cl-header-open {
 }
 
 .cl-testimonial-name {
-  
+
   font-size: 15px;
   font-weight: 500;
   color: black;
@@ -1676,7 +1719,7 @@ header.cl-header-open {
 }
 
 .cl-testimonial-trust-count {
-  
+
   font-size: 18px;
   line-height: 28px;
   font-weight: 800;
@@ -1961,7 +2004,7 @@ header.cl-header-open {
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  
+
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1989,7 +2032,7 @@ header.cl-header-open {
 
 .cl-promo-title {
   margin: 0 0 16px;
-  
+
   font-size: 58px;
   line-height: 1.08;
   font-weight: 800;
@@ -2003,7 +2046,7 @@ header.cl-header-open {
 
 .cl-promo-desc {
   margin: 0 0 28px;
-  
+
   font-size: 18px;
   line-height: 1.7;
   color: white;
@@ -2028,7 +2071,7 @@ header.cl-header-open {
 
 .cl-promo-timer-value {
   margin: 0;
-  
+
   font-size: 30px;
   font-weight: 600;
   color: #fff;
@@ -2037,7 +2080,7 @@ header.cl-header-open {
 
 .cl-promo-timer-label {
   margin: 4px 0 0;
-  
+
   font-size: 13px;
   color: rgba(255, 255, 255, 0.45);
 }
@@ -2075,7 +2118,7 @@ header.cl-header-open {
   margin: 0 0 26px;
   max-width: 350px;
   margin-top: -30px;
-  
+
 }
 
 .cl-footer-social {
@@ -2099,7 +2142,7 @@ header.cl-header-open {
 
 .cl-footer-heading {
   font-size: 22px;
-  
+
   font-weight: 700;
   color: #c87d08;
   margin: 0 0 22px;
@@ -2272,7 +2315,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-badge {
-  
+
   position: absolute;
   top: 16px;
   left: 16px;
@@ -2308,7 +2351,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-title {
-  
+
   font-size: 28px;
   font-weight: 600;
   color: #161513;
@@ -2342,7 +2385,7 @@ header.cl-header-open {
   font-size: 16px;
   line-height: 26px;
   color: rgb(0, 0, 0, 0.8);
-  
+
   margin: 0 0 28px;
 }
 
@@ -2371,7 +2414,7 @@ header.cl-header-open {
 
 
 .cl-pdp-reassurance-item div p:first-child {
-  
+
   font-size: 12.5px;
   font-weight: 600;
   color: black;
@@ -2379,7 +2422,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-reassurance-item div p:last-child {
-  
+
   font-size: 11.5px;
   color: #8a8883;
   margin: 5px 0 0;
@@ -2390,7 +2433,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-option-label {
-  
+
   font-size: 12.5px;
   font-weight: 600;
   color: black;
@@ -2433,7 +2476,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-pill {
-  
+
   padding: 9px 20px;
   border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.15);
@@ -2464,7 +2507,7 @@ header.cl-header-open {
   font-size: 14px;
   font-weight: 600;
   color: black;
-  
+
 }
 
 .cl-pdp-btn {
@@ -2478,7 +2521,7 @@ header.cl-header-open {
   padding: 16px;
   border-radius: 6px;
   text-decoration: none;
-  
+
   font-size: 13.5px;
   font-weight: 600;
   text-align: center;
@@ -2501,7 +2544,7 @@ header.cl-header-open {
 }
 
 .cl-pdp-wishlist {
-  
+
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -2574,7 +2617,7 @@ header.cl-header-open {
 }
 
 .cl-cart-title {
-  
+
   font-size: 30px;
   font-weight: 600;
   color: black;
@@ -2759,14 +2802,14 @@ header.cl-header-open {
 }
 
 .cl-cart-item-price {
-  
+
   font-size: 16px;
   font-weight: 500;
   color: #161513;
 }
 
 .cl-cart-summary-title {
-  
+
   font-size: 25px;
   font-weight: 600;
   color: #161513;
@@ -2786,11 +2829,11 @@ header.cl-header-open {
   font-weight: 600;
   color: black;
   margin-bottom: 14px;
-  
+
 }
 
 .cl-cart-summary-row span:last-child {
-  
+
   color: rgb(0, 0, 0, 0.5);
   font-weight: 400;
 }
@@ -2812,11 +2855,11 @@ header.cl-header-open {
   font-size: 14px;
   font-weight: 600;
   color: black;
-  
+
 }
 
 .cl-cart-summary-total span:last-child {
-  
+
   font-size: 14px;
   font-weight: 800;
   color: #c87d08;
@@ -2836,7 +2879,7 @@ header.cl-header-open {
   border-radius: 6px;
   background: #ffffff;
   padding: 0 14px;
-  
+
   font-size: 13px;
   color: black;
   height: 42px;
@@ -2851,7 +2894,7 @@ header.cl-header-open {
   border-radius: 6px;
   color: white;
   text-decoration: none;
-  
+
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -2876,7 +2919,7 @@ header.cl-header-open {
   border-radius: 6px;
   color: white;
   text-decoration: none;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -2893,7 +2936,7 @@ header.cl-header-open {
   color: #161513;
   border-radius: 6px;
   text-decoration: none;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -2905,7 +2948,7 @@ header.cl-header-open {
 .cl-cart-empty {
   padding: 60px 0;
   text-align: center;
-  
+
   color: rgba(0, 0, 0, 0.6);
 }
 
@@ -2961,7 +3004,7 @@ header.cl-header-open {
 
 
 .cl-innerhero-title {
-  
+
   font-size: 75px;
   line-height: 75px;
   font-weight: 700;
@@ -3023,7 +3066,7 @@ header.cl-header-open {
 
 .cl-contactus-label {
   display: block;
-  
+
   font-size: 18px;
   color: black;
   font-weight: 600;
@@ -3031,7 +3074,7 @@ header.cl-header-open {
 }
 
 .cl-contactus-item p {
-  
+
   font-size: 15px;
   line-height: 25px;
   color: rgba(0, 0, 0, 0.8);
@@ -3080,7 +3123,7 @@ header.cl-header-open {
 }
 
 .cl-contactus-field label {
-  
+
   font-size: 14px;
   font-weight: 600;
   color: black;
@@ -3094,7 +3137,7 @@ header.cl-header-open {
   border-radius: 4px;
   background: #f7f4ef;
   padding: 15px 16px;
-  
+
   font-size: 13px;
   color: black;
   transition: border-color 200ms ease;
@@ -3123,7 +3166,7 @@ header.cl-header-open {
   border-radius: 6px;
   background: #c87d08;
   color: white;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -3179,7 +3222,7 @@ header.cl-header-open {
 }
 
 .cl-wish-title {
-  
+
   font-size: 30px;
   font-weight: 600;
   color: black;
@@ -3305,7 +3348,7 @@ header.cl-header-open {
 }
 
 .cl-wish-item-price {
-  
+
   font-size: 16px;
   font-weight: 500;
   color: #161513;
@@ -3320,7 +3363,7 @@ header.cl-header-open {
   border: none;
   border-radius: 6px;
   padding: 10px 16px;
-  
+
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -3340,7 +3383,7 @@ header.cl-header-open {
 .cl-wish-empty {
   padding: 60px 0;
   text-align: center;
-  
+
   color: rgba(0, 0, 0, 0.6);
 }
 
@@ -3353,7 +3396,7 @@ header.cl-header-open {
 
 /* Récapitulatif */
 .cl-wish-summary-title {
-  
+
   font-size: 25px;
   font-weight: 600;
   color: #161513;
@@ -3373,11 +3416,11 @@ header.cl-header-open {
   font-weight: 600;
   color: black;
   margin-bottom: 14px;
-  
+
 }
 
 .cl-wish-summary-row span:last-child {
-  
+
   color: rgb(0, 0, 0, 0.5);
   font-weight: 400;
 }
@@ -3397,7 +3440,7 @@ header.cl-header-open {
   border-radius: 6px;
   color: white;
   text-decoration: none;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -3415,7 +3458,7 @@ header.cl-header-open {
   color: #161513;
   border-radius: 6px;
   text-decoration: none;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -3453,7 +3496,7 @@ header.cl-header-open {
 }
 
 .cl-faq-title {
-  
+
   font-size: clamp(28px, 4vw, 38px);
   font-weight: 600;
   color: black;
@@ -3461,7 +3504,7 @@ header.cl-header-open {
 }
 
 .cl-faq-subtitle {
-  
+
   font-size: 15px;
   color: rgba(0, 0, 0, 0.5);
   margin: 0;
@@ -3516,7 +3559,7 @@ header.cl-header-open {
 
 .cl-faq-question-text {
   flex: 1;
-  
+
   font-size: 16px;
   font-weight: 600;
   color: black;
@@ -3561,7 +3604,7 @@ header.cl-header-open {
 }
 
 .cl-faq-answer-inner p {
-  
+
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.75;
@@ -3584,7 +3627,7 @@ header.cl-header-open {
 }
 
 .cl-faq-more h3 {
-  
+
   font-size: 24px;
   font-weight: 600;
   color: black;
@@ -3592,7 +3635,7 @@ header.cl-header-open {
 }
 
 .cl-faq-more p {
-  
+
   font-size: 14px;
   color: rgba(0, 0, 0, 0.5);
   margin: 0;
@@ -3606,7 +3649,7 @@ header.cl-header-open {
   border: 1px solid rgba(22, 21, 19, 0.12);
   border-radius: 999px;
   padding: 8px 8px 8px 28px;
-  
+
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -3706,7 +3749,7 @@ header.cl-header-open {
   background: none;
   border: none;
   cursor: pointer;
-  
+
   font-size: 14px;
   font-weight: 500;
   color: black;
@@ -3730,7 +3773,7 @@ header.cl-header-open {
 }
 
 .cl-filterbar-pill {
-  
+
   font-size: 13.5px;
   font-weight: 400;
   color: black;
@@ -3756,7 +3799,7 @@ header.cl-header-open {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  
+
   font-size: 14px;
   font-weight: 500;
   color: black;
@@ -3771,7 +3814,7 @@ header.cl-header-open {
 .cl-filterbar-select select {
   appearance: none;
   -webkit-appearance: none;
-  
+
   font-size: 13.5px;
   color: black;
   background: transparent;
@@ -3833,7 +3876,7 @@ header.cl-header-open {
 
 /* Message code promo */
 .cl-cart-promo-msg {
-  
+
   font-size: 12px;
   margin-top: -10px;
   margin-bottom: 14px;
@@ -3907,14 +3950,14 @@ header.cl-header-open {
 }
 
 .cl-checkout-title {
-  
+
   font-size: 22px;
   color: #161513;
   margin: 0 0 4px;
 }
 
 .cl-checkout-sub {
-  
+
   font-size: 13.5px;
   color: #666;
   margin: 0 0 10px;
@@ -3925,7 +3968,7 @@ header.cl-header-open {
 }
 
 .cl-checkout-error {
-  
+
   font-size: 13px;
   color: #d32f2f;
   background: rgba(211, 47, 47, 0.1);
@@ -3946,13 +3989,13 @@ header.cl-header-open {
 
 .cl-checkout-success-title {
   color: #c87d08;
-  
+
   font-size: 24px;
   margin: 0 0 12px;
 }
 
 .cl-checkout-success-text {
-  
+
   font-size: 15px;
   color: #444;
   line-height: 1.6;
@@ -3992,7 +4035,7 @@ header.cl-header-open {
 }
 
 .cl-swal-content {
-  
+
   color: #444;
   text-align: center;
 }
@@ -4039,4 +4082,786 @@ header.cl-header-open {
 .cl-swal-icon.swal2-icon.swal2-warning {
   border-color: #c87d08 !important;
   color: #c87d08 !important;
+}
+
+
+
+/* ===== Bloc Titre Éditorial Central Luxe ===== */
+.cl-sec-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 50px;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+/* Petit trait doré de la DA sous le numéro */
+.cl-sec-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 48px;
+  height: 2px;
+  background: #c87d08;
+}
+
+.cl-sec-num {
+  grid-column: 1;
+  justify-self: start;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(22, 21, 19, 0.42);
+  line-height: 1.4;
+}
+
+.cl-sec-body {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center;
+}
+
+.cl-sec-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #141210;
+}
+
+.cl-sec-sub {
+  margin: 6px 0 0;
+  font-family: "Sora", sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(22, 21, 19, 0.58);
+}
+
+.cl-sec-sub span {
+  color: #c87d08;
+  font-weight: 500;
+}
+
+.cl-sec-link {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Sora", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #141210;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.cl-sec-link:hover {
+  color: #c87d08;
+}
+
+
+
+/* Variante alignée à gauche (pratique pour les colonnes 50/50 comme "Notre maison") */
+.cl-sec-head--left {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.cl-sec-head--left .cl-sec-num {
+  padding-top: 7px;
+}
+
+.cl-sec-head--left .cl-sec-body {
+  grid-column: 2;
+  justify-self: start;
+  text-align: left;
+}
+
+/* Carte produit alignée */
+.cl-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Infos produit centrées sous l'image */
+.cl-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  padding: 18px 6px 0;
+}
+
+.cl-product-name {
+  position: relative;
+  width: 100%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+  color: #141210;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+/* Petit accent doré centré sur le trait fin */
+.cl-product-name::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 1.5px;
+  background: #c87d08;
+}
+
+.cl-product-price {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #141210;
+  margin: 0 0 16px;
+}
+
+.cl-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cl-product-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  background: #f2f1ed;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton panier icon-only — Verre dépoli luxe, visible par défaut */
+.cl-product-cart-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  line-height: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 18, 16, 0.12);
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 6px 18px rgba(20, 18, 16, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #141210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    background 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms ease,
+    box-shadow 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-product-cart-btn .i {
+  font-size: 21px;
+  color: inherit;
+  display: block;
+  transition: transform 240ms ease;
+}
+
+.cl-product-cart-btn:hover:not(:disabled) {
+  background: #c87d08;
+  border-color: #c87d08;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(200, 125, 8, 0.28);
+  transform: translateY(-2px);
+}
+
+.cl-product-cart-btn:hover:not(:disabled) .i {
+  transform: scale(1.06);
+}
+
+.cl-product-cart-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.cl-product-cart-btn:disabled {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(20, 18, 16, 0.07);
+  box-shadow: none;
+  color: rgba(20, 18, 16, 0.28);
+  cursor: not-allowed;
+}
+
+.cl-product-cart-btn:hover:not(:disabled) {
+  background: #c87d08;
+  border-color: #c87d08;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.cl-product-cart-btn:disabled {
+  border-color: rgba(20, 18, 16, 0.08);
+  color: rgba(20, 18, 16, 0.3);
+  cursor: not-allowed;
+}
+
+/* Infos produit centrées sous l'image (titre + trait fin + prix) */
+.cl-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 6px 0;
+}
+
+.cl-product-name {
+  position: relative;
+  width: 100%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.35;
+  color: #141210;
+  margin: 0 0 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(22, 21, 19, 0.12);
+}
+
+.cl-product-name::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 1.5px;
+  background: #c87d08;
+  transition: width 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+
+.cl-product-price {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #141210;
+  margin: 0;
+}
+
+
+/* ===== Section Notre Maison ===== */
+.cl-maison {
+  padding: 96px 0;
+  background-color: #ffffff;
+  color: #141210;
+}
+
+.cl-maison-stage {
+  position: relative;
+  min-height: 580px;
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+}
+
+.cl-maison-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Halo pierre / champagne doux derrière la montre & la personne pour casser le blanc */
+.cl-maison-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 52% 76% at 70% 50%,
+      rgba(200, 125, 8, 0.12) 0%,
+      rgba(244, 241, 234, 0.8) 48%,
+      rgba(255, 255, 255, 0) 78%);
+}
+
+/* Montre placée en arrière-plan entre le texte et la personne */
+.cl-maison-watch-bg {
+  position: absolute;
+  right: 22%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-14deg);
+  width: 470px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.24;
+  z-index: 1;
+  filter: saturate(0.95) contrast(1.05);
+  -webkit-mask-image: radial-gradient(circle,
+      rgba(0, 0, 0, 1) 40%,
+      transparent 78%);
+  mask-image: radial-gradient(circle,
+      rgba(0, 0, 0, 1) 40%,
+      transparent 78%);
+}
+
+/* Arc fin doré discret */
+.cl-maison-orbit {
+  position: absolute;
+  right: -110px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 125, 8, 0.42);
+  -webkit-mask-image: linear-gradient(155deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.2) 60%,
+      transparent 100%);
+  mask-image: linear-gradient(155deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.2) 60%,
+      transparent 100%);
+  z-index: 1;
+}
+
+/* Personne au premier plan de l'arrière-plan */
+.cl-maison-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 2;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Fondu léger uniquement tout en bas et à l'extrême gauche du bloc */
+.cl-maison-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg,
+      transparent 0%,
+      transparent 82%,
+      rgba(255, 255, 255, 0.72) 93%,
+      #ffffff 100%),
+    linear-gradient(90deg,
+      #ffffff 0%,
+      #ffffff 42%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 60%,
+      transparent 92%,
+      #ffffff 100%);
+}
+
+/* Bloc texte à gauche */
+.cl-maison-left {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cl-maison-title {
+  margin: 0 0 24px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #141210;
+}
+
+.cl-maison-title span {
+  display: block;
+  color: #c87d08;
+}
+
+.cl-maison-desc {
+  margin: 0 0 42px;
+  font-family: "Sora", sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  color: #141210;
+  font-weight: 300;
+  max-width: 600px;
+}
+
+/* Bloc rassurant horizontal à 3 colonnes */
+.cl-maison-list {
+  list-style: none;
+  width: 100%;
+  margin: 0 0 46px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cl-maison-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 18px;
+}
+
+.cl-maison-list li:last-child {
+  border-right: none;
+}
+
+/* Écrin d'icône premium fin */
+.cl-maison-icon-box {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #c87d08;
+  border: 1px solid #c87d08;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: background 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+
+.cl-maison-item-text strong {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #141210;
+}
+
+.cl-maison-item-text span {
+  display: block;
+  margin-top: 4px;
+  font-family: "Sora", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(20, 18, 16, 0.6);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Section Central Luxe Fidélité ===== */
+.cl-fidelite {
+  position: relative;
+  padding: 96px 0 110px;
+  background: #ffffff;
+  color: #141210;
+  overflow-x: clip;
+}
+
+.cl-fidelite-head {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 32px;
+}
+
+.cl-fidelite-title {
+  margin: 0 0 14px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #141210;
+}
+
+.cl-fidelite-title span {
+  color: #c87d08;
+}
+
+.cl-fidelite-desc {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  line-height: 1.72;
+  color: rgba(20, 18, 16, 0.66);
+}
+
+/* Scène centrale */
+.cl-fidelite-stage {
+  position: relative;
+  max-width: 1240px;
+  min-height: 580px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Visuel centré pleine largeur */
+.cl-fidelite-center {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  height: 580px;
+  margin-top: -10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cl-fidelite-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background-size: contain;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: brightness(1.03) contrast(1.02);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 45%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.5) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 92% at 50% 45%,
+    #000000 68%,
+    rgba(0, 0, 0, 0.5) 86%,
+    transparent 100%
+  );
+}
+
+/* Petit fondu blanc léger uniquement tout en bas */
+.cl-fidelite-center::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 86%,
+    rgba(255, 255, 255, 0.72) 94%,
+    #ffffff 100%
+  );
+}
+
+/* Cards flottantes transparentes */
+.cl-fid-card {
+  position: absolute;
+  z-index: 4;
+  width: 370px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(20, 18, 16, 0.14);
+  outline: 1px solid rgba(20, 18, 16, 0.06);
+  box-shadow:
+    0 10px 28px rgba(20, 18, 16, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 260ms ease,
+    border-color 260ms ease;
+}
+
+.cl-fid-card--1 { top: 54px; left: 0; }
+.cl-fid-card--2 { top: 54px; right: 50px; }
+.cl-fid-card--3 { bottom: 56px; left: 16px; }
+.cl-fid-card--4 { bottom: 56px; right: 16px; }
+
+.cl-fid-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(200, 125, 8, 0.1);
+  border: 1px solid rgba(200, 125, 8, 0.25);
+  color: #c87d08;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.cl-fid-step {
+  display: block;
+  font-family: "Sora", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #c87d08;
+  margin-bottom: 4px;
+}
+
+.cl-fid-body strong {
+  display: block;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: black;
+  margin-bottom: 5px;
+}
+
+.cl-fid-body p {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  color: black;
+  font-weight: 300;
+}
+
+/* Pied de section : CTA + note */
+.cl-fidelite-foot {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+/* Les 4 traits dorés (2 de chaque côté au niveau des épaules) */
+.cl-fid-sparks {
+  position: absolute;
+  top: 205px;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cl-fid-sparks::before,
+.cl-fid-sparks::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4.5px;
+  border-radius: 999px;
+  background: #c87d08;
+}
+
+.cl-fid-sparks--left {
+  left: calc(50% - 155px);
+}
+
+.cl-fid-sparks--left::before {
+  left: 10px;
+  height: 36px;
+  transform-origin: bottom center;
+  transform: rotate(-52deg);
+}
+
+.cl-fid-sparks--left::after {
+  right: 10px;
+  height: 44px;
+  transform-origin: bottom center;
+  transform: rotate(-22deg);
+}
+
+.cl-fid-sparks--right {
+  right: calc(50% - 155px);
+}
+
+.cl-fid-sparks--right::before {
+  left: 10px;
+  height: 44px;
+  transform-origin: bottom center;
+  transform: rotate(22deg);
+}
+
+.cl-fid-sparks--right::after {
+  right: 10px;
+  height: 36px;
+  transform-origin: bottom center;
+  transform: rotate(52deg);
+}
+
+/* Pied de section : bouton encadré par les 2 traits horizontaux */
+.cl-fidelite-foot {
+  margin-top: 32px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.cl-fidelite-foot::before,
+.cl-fidelite-foot::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: rgba(200, 125, 8, 0.55);
 }
