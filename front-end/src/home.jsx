@@ -15,7 +15,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BsShieldCheck, BsTruck, BsHeadset, BsGem, BsArrowRight, BsPlayCircle, BsPeople, BsGeoAlt } from "react-icons/bs";
 import { HiArrowTurnDownRight } from "react-icons/hi2";
 import SEO from './seo';
-import { FaQuoteRight, FaHeart, FaRegHandshake } from "react-icons/fa";
+import { FaQuoteLeft, FaStar, FaHeart, FaRegHandshake } from "react-icons/fa";
 import { LuWatch, LuAward, LuPackageCheck, LuGift, LuClock, LuShoppingBag, LuRefreshCw } from "react-icons/lu";
 
 
@@ -40,6 +40,51 @@ const features = [
     'Authenticité garantie',
     'Paiement 100% sécurisé',
     'Support client réactif'
+];
+
+const testimonials = [
+    {
+        id: 1,
+        avatar: "https://images.unsplash.com/photo-1771584969936-571ef1c3f130?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "J'étais sceptique au début, mais la montre reçue à Cotonou est juste sublime. Finitions précises, poids agréable au poignet et coffret impeccable.",
+        author: "Malik Ferrand",
+        city: "Cotonou",
+    },
+    {
+        id: 2,
+        avatar: "https://images.unsplash.com/photo-1507152832244-10d45c7eda57?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "Livraison rapide et service client très réactif. J'ai choisi un modèle doré, tout le monde me demande d'où il vient.",
+        author: "Pamela Diallo",
+        city: "Porto-Novo",
+    },
+    {
+        id: 3,
+        avatar: "https://images.unsplash.com/photo-1735317146081-f8671e25855c?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "Le coffret est arrivé soigné avec tout le nécessaire. On sent tout de suite qu'on a affaire à une maison sérieuse qui respecte ses clients.",
+        author: "Amara N'kosi",
+        city: "Abomey-Calavi",
+    },
+    {
+        id: 4,
+        avatar: "https://images.unsplash.com/photo-1668752600261-e56e7f3780b6?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "Troisième commande chez Central Luxe et la qualité ne bouge pas. Le programme fidélité rend chaque nouvel achat encore plus intéressant.",
+        author: "Kévin Adjovi",
+        city: "Cotonou",
+    },
+    {
+        id: 5,
+        avatar: "https://images.unsplash.com/photo-1770393391946-7d9b658deec3?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "Offerte pour l'anniversaire de mon mari : il ne la quitte plus. Le rendu est vraiment haut de gamme pour un prix très juste.",
+        author: "Sonia Houngbo",
+        city: "Parakou",
+    },
+    {
+        id: 6,
+        avatar: "https://images.unsplash.com/photo-1769636929261-e913ed023c83?fm=jpg&q=60&w=600&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+        quote: "Paiement simple, suivi clair et montre totalement conforme aux photos. Une vraie adresse de confiance pour se faire plaisir.",
+        author: "Brice Koudou",
+        city: "Cotonou",
+    },
 ];
 
 function Home() {
@@ -280,7 +325,12 @@ function Home() {
                             </h3>
 
                             <p className="cl-maison-desc">
-                                Central Luxe est née d’une conviction simple : porter une belle montre ne devrait pas être un privilège. Nous sélectionnons chaque modèle pour son allure, sa fiabilité et sa tenue dans le temps, sans intermédiaire.
+                                Central Luxe est née d’une conviction simple : porter une belle montre ne devrait pas être un privilège. Nous sélectionnons chaque modèle pour son allure, sa fiabilité et sa qualité.
+                                
+
+                                Nous vous proposons des montres qui allient raffinement et prix juste, pour sublimer votre style ou offrir un cadeau précieux.
+                                
+                                Central Luxe, bien plus qu’une montre : votre signature.
                             </p>
 
                             <ul className="cl-maison-list">
@@ -431,6 +481,109 @@ function Home() {
                 </div>
             </section>
 
+            <section className="cl-testimonials" id="avis">
+                <div className="container">
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">04</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Avis <span>clients</span></h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="cl-t-wrap">
+                    <Swiper
+                        modules={[Autoplay, Navigation, Pagination]}
+                        centeredSlides={true}
+                        slidesPerView={3}
+                        spaceBetween={24}
+                        loop={true}
+                        speed={650}
+                        autoplay={{
+                            delay: 4500,
+                            disableOnInteraction: false,
+                        }}
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
+                        }}
+                        pagination={{
+                            el: ".cl-t-pagination",
+                            clickable: true,
+                        }}
+                        breakpoints={{
+                            0: {
+                                slidesPerView: 1,
+                                spaceBetween: 16,
+                            },
+                            768: {
+                                slidesPerView: 1.6,
+                                spaceBetween: 20,
+                            },
+                            1100: {
+                                slidesPerView: 3,
+                                spaceBetween: 24,
+                            },
+                        }}
+                        className="cl-t-swiper"
+                    >
+                        {testimonials.map((t) => (
+                            <SwiperSlide key={t.id}>
+                                <article className="cl-tcard">
+                                    <div className="cl-tcard-body">
+                                        <div className="cl-tcard-left">
+                                            <span className="cl-tcard-quote" aria-hidden="true">
+                                                <FaQuoteLeft />
+                                            </span>
+                                            <div className="cl-tcard-avatar">
+                                                <img src={t.avatar} alt={t.author} />
+                                            </div>
+                                        </div>
+
+                                        <div className="cl-tcard-right">
+                                            <p className="cl-tcard-text">{t.quote}</p>
+
+                                            <div className="cl-tcard-stars" aria-label="5 sur 5">
+                                                <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                                            </div>
+
+                                            <div className="cl-tcard-author">
+                                                <strong>
+                                                    <span className="cl-tcard-dash"></span> {t.author}
+                                                </strong>
+                                                <span>{t.city}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Pointe de la bulle avec contour continu */}
+                                    <svg
+                                        className="cl-tcard-tail"
+                                        viewBox="0 0 36 22"
+                                        fill="none"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M1 0 L2 20 L34 0 Z" fill="#ffffff" />
+                                        <path
+                                            d="M1 0 L2 20 L34 0"
+                                            stroke="currentColor"
+                                            strokeWidth="1.5"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </article>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+
+                    <div className="cl-t-controls">
+
+
+                        <div className="cl-t-pagination" />
+
+
+                    </div>
+                </div>
+            </section>
 
 
             {/* Section cible de l'ancre 

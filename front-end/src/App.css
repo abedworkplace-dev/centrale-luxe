@@ -4467,7 +4467,7 @@ header.cl-header-open {
 }
 
 
-/* ===== Section Notre Maison ===== */
+/* ===== Section Notre Maison (Fond blanc pur + Alignement propre) ===== */
 .cl-maison {
   padding: 96px 0;
   background-color: #ffffff;
@@ -4476,8 +4476,8 @@ header.cl-header-open {
 
 .cl-maison-stage {
   position: relative;
-  min-height: 580px;
-  padding: 40px 0;
+  min-height: 520px;
+  padding: 20px 0;
   display: flex;
   align-items: center;
 }
@@ -4490,108 +4490,76 @@ header.cl-header-open {
   pointer-events: none;
 }
 
-/* Halo pierre / champagne doux derrière la montre & la personne pour casser le blanc */
-.cl-maison-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(ellipse 52% 76% at 70% 50%,
-      rgba(200, 125, 8, 0.12) 0%,
-      rgba(244, 241, 234, 0.8) 48%,
-      rgba(255, 255, 255, 0) 78%);
-}
-
-/* Montre placée en arrière-plan entre le texte et la personne */
-.cl-maison-watch-bg {
-  position: absolute;
-  right: 22%;
-  top: 50%;
-  transform: translateY(-50%) rotate(-14deg);
-  width: 470px;
-  height: auto;
-  object-fit: contain;
-  opacity: 0.24;
-  z-index: 1;
-  filter: saturate(0.95) contrast(1.05);
-  -webkit-mask-image: radial-gradient(circle,
-      rgba(0, 0, 0, 1) 40%,
-      transparent 78%);
-  mask-image: radial-gradient(circle,
-      rgba(0, 0, 0, 1) 40%,
-      transparent 78%);
-}
-
-/* Arc fin doré discret */
+/* Arc fin doré discret derrière la personne */
 .cl-maison-orbit {
   position: absolute;
-  right: -110px;
-  top: 50%;
+  right: -40px;
+  top: 52%;
   transform: translateY(-50%);
-  width: 560px;
-  height: 560px;
+  width: 500px;
+  height: 500px;
   border-radius: 50%;
-  border: 1.5px solid rgba(200, 125, 8, 0.42);
-  -webkit-mask-image: linear-gradient(155deg,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.2) 60%,
-      transparent 100%);
-  mask-image: linear-gradient(155deg,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.2) 60%,
-      transparent 100%);
+  border: 1.5px solid rgba(200, 125, 8, 0.36);
+  -webkit-mask-image: linear-gradient(
+    155deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.2) 60%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    155deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.2) 60%,
+    transparent 100%
+  );
   z-index: 1;
 }
 
-/* Personne au premier plan de l'arrière-plan */
+/* Personne au premier plan à droite */
+
 .cl-maison-bg {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -45px;
+  right: -70px;
   bottom: 0;
-  width: 52%;
+  width: 60%;
   z-index: 2;
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
 }
 
-/* Fondu léger uniquement tout en bas et à l'extrême gauche du bloc */
+/* Fondu blanc uniquement tout en bas pour effacer la coupure */
 .cl-maison-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
-  background:
-    linear-gradient(180deg,
-      transparent 0%,
-      transparent 82%,
-      rgba(255, 255, 255, 0.72) 93%,
-      #ffffff 100%),
-    linear-gradient(90deg,
-      #ffffff 0%,
-      #ffffff 42%,
-      rgba(255, 255, 255, 0.6) 50%,
-      transparent 60%,
-      transparent 92%,
-      #ffffff 100%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 82%,
+    rgba(255, 255, 255, 0.78) 93%,
+    #ffffff 100%
+  );
 }
 
-/* Bloc texte à gauche */
+
+
+/* Bloc texte aligné sur 600px à gauche */
 .cl-maison-left {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 650px;
+  max-width: 720px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
 .cl-maison-title {
-  margin: 0 0 24px;
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-size: clamp(38px, 4vw, 54px);
+  margin: 0 0 20px;
+  font-size: clamp(38px, 4vw, 52px);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -4604,41 +4572,35 @@ header.cl-header-open {
 }
 
 .cl-maison-desc {
-  margin: 0 0 42px;
-  
-  font-size: 18px;
-  line-height: 28px;
-  color: #141210;
-  font-weight: 300;
-  max-width: 600px;
+  margin: 0 0 36px;
+  font-size: 20px;
+  line-height: 30px;
+  color: black;
+  font-weight: 200;
 }
 
-/* Bloc rassurant horizontal à 3 colonnes */
+/* Bloc rassurant 3 colonnes aligné à gauche avec le titre et le bouton */
 .cl-maison-list {
   list-style: none;
   width: 100%;
-  margin: 0 0 46px;
+  margin: 0 0 40px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .cl-maison-list li {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 8px 18px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0;
 }
 
-.cl-maison-list li:last-child {
-  border-right: none;
-}
-
-/* Écrin d'icône premium fin */
 .cl-maison-icon-box {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   margin-bottom: 14px;
   flex-shrink: 0;
   border-radius: 14px;
@@ -4649,26 +4611,24 @@ header.cl-header-open {
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  transition: background 240ms ease, border-color 240ms ease, transform 240ms ease;
+  transition: transform 240ms ease;
 }
+
+
 
 .cl-maison-item-text strong {
   display: block;
-  
-  font-size: 14.5px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.38;
-  color: #141210;
+  color: black;
 }
 
 .cl-maison-item-text span {
   display: block;
   margin-top: 4px;
-  
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.45;
-  color: rgba(20, 18, 16, 0.6);
+  color: rgba(0, 0, 0, 0.8);
 }
 
 
@@ -5014,4 +4974,206 @@ header.cl-header-open {
   font-weight: 100;
   color: #ffffff;
   max-width: 600px;
+}
+
+
+
+/* ===== Section Témoignages (Fond blanc pur + Bulles sans ombres) ===== */
+.cl-testimonials {
+  position: relative;
+  padding: 96px 0 108px;
+  margin: 0;
+  background: #ffffff;
+  color: #141210;
+  overflow-x: clip;
+}
+
+.cl-t-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cl-t-wrap .cl-t-swiper {
+  padding: 36px 12px 64px;
+}
+
+.cl-t-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  transform: scale(0.92);
+  opacity: 0.86;
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease;
+}
+
+/* Bulle centrale active agrandie */
+.cl-t-swiper .swiper-slide-active {
+  transform: scale(1.06);
+  opacity: 1;
+  z-index: 2;
+}
+
+.cl-tcard {
+  position: relative;
+  width: 100%;
+  padding: 28px 28px 26px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 18, 16, 0.1);
+  box-sizing: border-box;
+  transition: border-color 350ms ease;
+}
+
+.swiper-slide-active .cl-tcard {
+  border-color: #c87d08;
+}
+
+/* Pointe bas-gauche sans ombre, raccord avec la bordure */
+.cl-tcard-tail {
+  position: absolute;
+  bottom: -20.5px;
+  left: 44px;
+  width: 36px;
+  height: 22px;
+  z-index: 2;
+  color: rgba(20, 18, 16, 0.1);
+  pointer-events: none;
+  transition: color 350ms ease;
+}
+
+.swiper-slide-active .cl-tcard-tail {
+  color: #c87d08;
+}
+
+.cl-tcard-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cl-tcard-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.cl-tcard-quote {
+  font-size: 28px;
+  line-height: 1;
+  color: rgba(200, 125, 8, 0.18);
+  margin-bottom: 10px;
+  display: inline-flex;
+}
+
+.cl-tcard-avatar {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 1.5px solid #c87d08;
+  background: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cl-tcard-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cl-tcard-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.cl-tcard-text {
+  margin: 22px 0 14px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: #141210;
+  font-style: italic;
+}
+
+.cl-tcard-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #c87d08;
+  margin-bottom: 12px;
+}
+
+.cl-tcard-author {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.cl-tcard-author strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #141210;
+  line-height: 1.25;
+}
+
+.cl-tcard-dash {
+  color: #c87d08;
+  margin-right: 4px;
+}
+
+.cl-tcard-author span {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: rgba(20, 18, 16, 0.52);
+  margin-top: 2px;
+}
+
+/* Pagination moderne : petits points + trait doré pour le point actif */
+.cl-t-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.cl-t-controls .cl-t-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+}
+
+.cl-t-controls .cl-t-pagination .swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.18);
+  opacity: 1;
+  margin: 0 !important;
+  cursor: pointer;
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 260ms ease;
+}
+
+.cl-t-controls .cl-t-pagination .swiper-pagination-bullet:hover {
+  background: rgba(200, 125, 8, 0.55);
+}
+
+.cl-t-controls .cl-t-pagination .swiper-pagination-bullet-active {
+  width: 28px;
+  height: 6px;
+  background: #c87d08;
+  transform: none;
 }
