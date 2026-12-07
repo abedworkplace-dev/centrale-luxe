@@ -20,7 +20,7 @@ body {
   gap: 16px;
   border-radius: 999px;
   padding: 6px 6px 6px 26px;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.2px;
@@ -195,7 +195,7 @@ header.scrolled .cl-menu {
 .cl-menu a {
   color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14.5px;
   font-weight: 500;
   white-space: nowrap;
@@ -2090,114 +2090,193 @@ header.cl-header-open {
 
 
 
-
+/* ===== Footer Éditorial Central Luxe ===== */
 .cl-footer {
-  background: black;
-  padding: 100px 0 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(200, 125, 8, 0.08) 0%, transparent 70%),
+    #080604;
+  padding: 96px 0 0;
+  color: #ffffff;
 }
 
+/* Grand titre CTA centré */
+.cl-footer-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 64px;
+}
+
+.cl-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  transition: color 240ms ease;
+}
+
+.cl-footer-cta-arrow {
+  font-size: 0.78em;
+  color: #c87d08;
+  flex-shrink: 0;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cl-footer-cta:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cl-footer-cta:hover .cl-footer-cta-arrow {
+  transform: translate(5px, -5px);
+}
+
+/* Grille 3 colonnes centrées */
 .cl-footer-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1.1fr;
-  gap: 48px;
-  padding-bottom: 48px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  align-items: start;
+  text-align: center;
+  padding-bottom: 68px;
 }
 
-.cl-footer-logo img {
-  width: 300px;
-  height: auto;
-  margin-left: -45px;
-  margin-top: -25px;
+.cl-footer-heading {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 18px;
 }
 
+/* Contact + Réseaux dans la 1re colonne */
+.cl-footer-contact p {
+  font-size: 18px;
+  font-weight: 200;
+  margin: 0 0 8px;
+}
 
-.cl-footer-tagline {
-  font-size: 16px;
-  line-height: 26px;
-  color: white;
-  margin: 0 0 26px;
-  max-width: 350px;
-  margin-top: -30px;
+.cl-footer-contact p:last-child {
+  margin-bottom: 0;
+}
 
+.cl-footer-contact a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.cl-footer-contact a:hover {
+  color: #c87d08;
 }
 
 .cl-footer-social {
   display: flex;
+  justify-content: center;
   gap: 10px;
+  margin-top: 20px;
 }
 
 .cl-footer-social a {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
-  border: 1px solid rgb(255, 255, 255, 0.8);
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgb(255, 255, 255, 0.8);
+  color: #ffffff;
   text-decoration: none;
-  transition: border-color 220ms ease, color 220ms ease;
   font-size: 16px;
+  transition: all 220ms ease;
 }
 
-.cl-footer-heading {
-  font-size: 22px;
+.cl-footer-social a:hover {
+  border-color: #c87d08;
+  color: #ffffff;
+  background: #c87d08;
+}
 
-  font-weight: 700;
+/* Liens Explorer */
+.cl-footer-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 200;
+}
+
+.cl-footer-nav a {
+  position: relative;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 2px;
+  transition: color 220ms ease;
+}
+
+.cl-footer-nav a:hover {
   color: #c87d08;
-  margin: 0 0 22px;
 }
 
-.cl-footer-contact p {
-  color: white;
-  text-decoration: none;
-  font-size: 15px;
-  font-family: Sora, sans-serif;
-  margin: 0 0 16px;
+.cl-footer-nav span {
+  color: rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  user-select: none;
 }
 
-.cl-footer-contact a {
-  color: white;
-  text-decoration: none;
-}
-
+/* Newsletter dans la 3e colonne */
 .cl-footer-news-text {
-  font-size: 16px;
-  line-height: 26px;
+  font-size: 18px;
+  font-weight: 200;
+  line-height: 1.55;
   color: white;
-  max-width: 350px;
-  font-family: Sora, sans-serif;
-  margin: 0 0 20px;
+  margin: 0 auto 18px;
 }
 
 .cl-footer-news-form {
   display: flex;
   align-items: center;
-  background: rgba(247, 244, 239, 0.06);
-  border: 1px solid rgba(247, 244, 239, 0.14);
-  border-radius: 4px;
-  padding: 4px 4px 4px 16px;
+  max-width: 340px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 5px 5px 5px 20px;
+  transition: border-color 220ms ease;
 }
+
+
 
 .cl-footer-news-form input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
-  color: #f7f4ef;
-  font-family: 'Sora', sans-serif;
-  font-size: 13.5px;
-  padding: 10px 0;
+  color: #ffffff;
+  
+  font-size: 14px;
+  padding: 8px 0;
 }
 
 .cl-footer-news-form input::placeholder {
-  color: rgb(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .cl-footer-news-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   background: #c87d08;
   border: none;
   display: flex;
@@ -2205,13 +2284,21 @@ header.cl-header-open {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 220ms ease;
-  color: white;
+  color: #ffffff;
+  font-size: 18px;
+  transition: background 220ms ease, transform 220ms ease;
 }
 
+
+.cl-footer-news-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ligne pointillée + crédits propres */
 .cl-footer-bottom {
-  border-top: 1px solid rgba(247, 244, 239, 0.1);
-  padding: 24px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  padding: 26px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2219,33 +2306,22 @@ header.cl-header-open {
   gap: 12px;
 }
 
-.cl-footer-legal {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.cl-footer-legal a {
-  font-size: 12.5px;
-  color: rgba(247, 244, 239, 0.4);
-  text-decoration: none;
-  font-family: Sora, sans-serif;
-}
-
-.cl-footer-legal a:hover {
-  color: rgba(247, 244, 239, 0.75);
-}
-
 .cl-footer-copyright {
-  font-size: 14px;
-  color: rgba(247, 244, 239, 0.35);
-  font-family: Sora, sans-serif;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 100;
+  color: rgba(255, 255, 255, 0.6);
 }
 
+.cl-footer-copyright a {
+  color: #c87d08;
+  text-decoration: none;
+  font-weight: 500;
+}
 
-
-
-
+.cl-footer-copyright a:hover {
+  text-decoration: underline;
+}
 
 
 
@@ -4112,7 +4188,7 @@ header.cl-header-open {
 .cl-sec-num {
   grid-column: 1;
   justify-self: start;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 1px;
@@ -4139,7 +4215,7 @@ header.cl-header-open {
 
 .cl-sec-sub {
   margin: 6px 0 0;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.5;
@@ -4157,7 +4233,7 @@ header.cl-header-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: "Sora", sans-serif;
+  
   font-size: 13.5px;
   font-weight: 500;
   color: #141210;
@@ -4238,7 +4314,7 @@ header.cl-header-open {
 
 .cl-product-price {
   display: block;
-  font-family: "Sora", sans-serif;
+  
   font-size: 15px;
   font-weight: 500;
   color: #141210;
@@ -4383,7 +4459,7 @@ header.cl-header-open {
 
 .cl-product-price {
   display: block;
-  font-family: "Sora", sans-serif;
+  
   font-size: 15px;
   font-weight: 500;
   color: #141210;
@@ -4529,7 +4605,7 @@ header.cl-header-open {
 
 .cl-maison-desc {
   margin: 0 0 42px;
-  font-family: "Sora", sans-serif;
+  
   font-size: 18px;
   line-height: 28px;
   color: #141210;
@@ -4578,7 +4654,7 @@ header.cl-header-open {
 
 .cl-maison-item-text strong {
   display: block;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.38;
@@ -4588,7 +4664,7 @@ header.cl-header-open {
 .cl-maison-item-text span {
   display: block;
   margin-top: 4px;
-  font-family: "Sora", sans-serif;
+  
   font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
@@ -4794,7 +4870,7 @@ header.cl-header-open {
 
 .cl-fid-step {
   display: block;
-  font-family: "Sora", sans-serif;
+  
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.9px;
@@ -4814,7 +4890,7 @@ header.cl-header-open {
 
 .cl-fid-body p {
   margin: 0;
-  font-family: "Sora", sans-serif;
+  
   font-size: 14px;
   line-height: 24px;
   color: black;
@@ -4832,3 +4908,110 @@ header.cl-header-open {
   gap: 28px;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Bannière CTA Finale (Pleine largeur avant Footer) ===== */
+.cl-cta-banner {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #080604;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(200, 125, 8, 0.14);
+  margin-bottom: 0px;
+}
+
+.cl-cta-banner-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+  filter: contrast(1.06) saturate(0.95);
+}
+
+/* Filtre noir propre de gauche à droite + léger éclat doré à droite */
+.cl-cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 92% 50%,
+      rgba(200, 125, 8, 0.16) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      90deg,
+      #080604 0%,
+      #080604 34%,
+      rgba(8, 6, 4, 0.88) 46%,
+      rgba(8, 6, 4, 0.34) 66%,
+      rgba(8, 6, 4, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 6, 4, 0.45) 0%,
+      transparent 22%,
+      transparent 78%,
+      rgba(8, 6, 4, 0.65) 100%
+    );
+}
+
+.cl-cta-banner .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.cl-cta-banner-content {
+  padding: 80px 0;
+}
+
+.cl-cta-banner-title {
+  margin: 0 0 16px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 70px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cl-cta-banner-title span {
+  color: #c87d08;
+}
+
+.cl-cta-banner-desc {
+  margin: 0 0 32px;
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 100;
+  color: #ffffff;
+  max-width: 600px;
+}

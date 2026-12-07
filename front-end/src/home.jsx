@@ -642,6 +642,33 @@ function Home() {
                     </div>
                 </div>
             </section>*/}
+
+
+            <section className="cl-cta-banner">
+                <div
+                    className="cl-cta-banner-bg"
+                    style={{
+                        backgroundImage:
+                            "url('https://images.unsplash.com/photo-1697016938260-00688cca27f8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')",
+                    }}
+                    aria-hidden="true"
+                />
+
+                <div className="container">
+                    <div className="cl-cta-banner-content">
+                        <h2 className="cl-cta-banner-title">
+                            PLUS QU’UNE <br /><span>MONTRE</span>
+                        </h2>
+                        <p className="cl-cta-banner-desc">
+                            Découvrez une sélection de montres d’exception qui allient style, caractère et raffinement. Parce que chaque détail révèle votre élégance
+                        </p>
+                        <Link to="/boutique" className="btn-primary">
+                            Découvrir Central Luxe
+                            <span><FiArrowRight /></span>
+                        </Link>
+                    </div>
+                </div>
+            </section>
         </div>
     );
 }
