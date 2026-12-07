@@ -333,18 +333,44 @@ function Home() {
 
                     {/* En-tête de la section */}
                     <div className="cl-fidelite-head">
-
                         <h3 className="cl-fidelite-title">
                             Votre fidélité mérite <span>davantage.</span>
                         </h3>
-
                     </div>
 
-                    {/* Scène centrale : personne joyeuse au milieu + 4 cards étapes flottantes */}
+                    {/* Scène centrale : personne joyeuse au milieu + 4 cards animées dans l'ordre */}
                     <div className="cl-fidelite-stage">
                         <div className="cl-fidelite-center" aria-hidden="true">
-                            <span className="cl-fid-sparks cl-fid-sparks--left" />
-                            <span className="cl-fid-sparks cl-fid-sparks--right" />
+                            <svg
+                                className="cl-fid-sparks cl-fid-sparks--left"
+                                viewBox="0 0 48 48"
+                                fill="none"
+                            >
+                                <path
+                                    d="M31.6 39.3 L21.9 7.8 A3.2 3.2 0 1 1 28.1 6.2 L34.4 38.7 A1.4 1.4 0 1 1 31.6 39.3 Z"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M24.1 42.9 L4.9 25.1 A3.0 3.0 0 1 1 9.1 20.9 L25.9 41.1 A1.3 1.3 0 1 1 24.1 42.9 Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+
+                            <svg
+                                className="cl-fid-sparks cl-fid-sparks--right"
+                                viewBox="0 0 48 48"
+                                fill="none"
+                            >
+                                <path
+                                    d="M31.6 39.3 L21.9 7.8 A3.2 3.2 0 1 1 28.1 6.2 L34.4 38.7 A1.4 1.4 0 1 1 31.6 39.3 Z"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M24.1 42.9 L4.9 25.1 A3.0 3.0 0 1 1 9.1 20.9 L25.9 41.1 A1.3 1.3 0 1 1 24.1 42.9 Z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+
                             <div
                                 className="cl-fidelite-img"
                                 style={{
@@ -358,7 +384,7 @@ function Home() {
                         <div className="cl-fid-card cl-fid-card--1">
                             <span className="cl-fid-icon"><LuGift strokeWidth={1.5} /></span>
                             <div className="cl-fid-body">
-
+                                <span className="cl-fid-step">01 · Départ</span>
                                 <strong>Code promo offert</strong>
                                 <p>Recevez automatiquement votre code personnel après votre 1re commande.</p>
                             </div>
@@ -368,7 +394,7 @@ function Home() {
                         <div className="cl-fid-card cl-fid-card--2">
                             <span className="cl-fid-icon"><LuClock strokeWidth={1.5} /></span>
                             <div className="cl-fid-body">
-
+                                <span className="cl-fid-step">02 · 30 jours</span>
                                 <strong>Utilisable sous 30 jours</strong>
                                 <p>Profitez de votre remise dès votre prochaine montre sur la boutique.</p>
                             </div>
@@ -378,7 +404,7 @@ function Home() {
                         <div className="cl-fid-card cl-fid-card--3">
                             <span className="cl-fid-icon"><LuShoppingBag strokeWidth={1.5} /></span>
                             <div className="cl-fid-body">
-
+                                <span className="cl-fid-step">03 · 2 commandes</span>
                                 <strong>Fidélité récompensée</strong>
                                 <p>Réalisez 2 achats pendant la validité pour débloquer un nouvel avantage.</p>
                             </div>
@@ -388,14 +414,14 @@ function Home() {
                         <div className="cl-fid-card cl-fid-card--4">
                             <span className="cl-fid-icon"><LuRefreshCw strokeWidth={1.5} /></span>
                             <div className="cl-fid-body">
-
+                                <span className="cl-fid-step">04 · En boucle</span>
                                 <strong>Privilèges continus</strong>
                                 <p>Un nouveau code est généré automatiquement à chaque nouveau palier.</p>
                             </div>
                         </div>
                     </div>
 
-                    {/* Bouton noir sur fond blanc + règle discrète */}
+                    {/* Bouton encadré par les 2 traits horizontaux */}
                     <div className="cl-fidelite-foot">
                         <Link to="/boutique" className="btn-secondary">
                             Découvrir mon avantage

@@ -4610,7 +4610,7 @@ header.cl-header-open {
 
 
 
-/* ===== Section Central Luxe Fidélité ===== */
+/* ===== Section Central Luxe Fidélité (Parcours animé 01 -> 04) ===== */
 .cl-fidelite {
   position: relative;
   padding: 96px 0 110px;
@@ -4639,14 +4639,6 @@ header.cl-header-open {
   color: #c87d08;
 }
 
-.cl-fidelite-desc {
-  margin: 0;
-  font-family: "Sora", sans-serif;
-  font-size: 15px;
-  line-height: 1.72;
-  color: rgba(20, 18, 16, 0.66);
-}
-
 /* Scène centrale */
 .cl-fidelite-stage {
   position: relative;
@@ -4658,7 +4650,6 @@ header.cl-header-open {
   justify-content: center;
 }
 
-/* Visuel centré pleine largeur */
 .cl-fidelite-center {
   position: relative;
   width: 100%;
@@ -4695,7 +4686,6 @@ header.cl-header-open {
   );
 }
 
-/* Petit fondu blanc léger uniquement tout en bas */
 .cl-fidelite-center::after {
   content: "";
   position: absolute;
@@ -4710,13 +4700,34 @@ header.cl-header-open {
   );
 }
 
-/* Cards flottantes transparentes */
+/* Les 4 traits dorés effilés autour des épaules */
+.cl-fid-sparks {
+  position: absolute;
+  top: 222px;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  color: #c87d08;
+  pointer-events: none;
+}
+
+.cl-fid-sparks--left {
+  left: calc(50% - 128px);
+}
+
+.cl-fid-sparks--right {
+  right: calc(50% - 128px);
+  transform: scaleX(-1);
+}
+
+/* Cards flottantes transparentes avec parcours séquentiel animé (8s) */
 .cl-fid-card {
   position: absolute;
   z-index: 4;
   width: 370px;
   padding: 18px 20px;
   border-radius: 18px;
+  overflow: hidden;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
@@ -4728,16 +4739,43 @@ header.cl-header-open {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  transition:
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 260ms ease,
-    border-color 260ms ease;
+  animation: cl-fid-pulse 8s ease-in-out infinite;
+}
+
+/* Jauge dorée en bas de la card active */
+.cl-fid-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #c87d08;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: cl-fid-bar 8s linear infinite;
 }
 
 .cl-fid-card--1 { top: 54px; left: 0; }
 .cl-fid-card--2 { top: 54px; right: 50px; }
 .cl-fid-card--3 { bottom: 56px; left: 16px; }
 .cl-fid-card--4 { bottom: 56px; right: 16px; }
+
+.cl-fid-card--1,
+.cl-fid-card--1::after,
+.cl-fid-card--1 .cl-fid-icon { animation-delay: 0s; }
+
+.cl-fid-card--2,
+.cl-fid-card--2::after,
+.cl-fid-card--2 .cl-fid-icon { animation-delay: 2s; }
+
+.cl-fid-card--3,
+.cl-fid-card--3::after,
+.cl-fid-card--3 .cl-fid-icon { animation-delay: 4s; }
+
+.cl-fid-card--4,
+.cl-fid-card--4::after,
+.cl-fid-card--4 .cl-fid-icon { animation-delay: 6s; }
 
 .cl-fid-icon {
   width: 42px;
@@ -4751,6 +4789,7 @@ header.cl-header-open {
   align-items: center;
   justify-content: center;
   font-size: 19px;
+  animation: cl-fid-icon-active 8s ease-in-out infinite;
 }
 
 .cl-fid-step {
@@ -4782,86 +4821,14 @@ header.cl-header-open {
   font-weight: 300;
 }
 
-/* Pied de section : CTA + note */
-.cl-fidelite-foot {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
-}
-
-/* Les 4 traits dorés (2 de chaque côté au niveau des épaules) */
-.cl-fid-sparks {
-  position: absolute;
-  top: 205px;
-  width: 44px;
-  height: 44px;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.cl-fid-sparks::before,
-.cl-fid-sparks::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 4.5px;
-  border-radius: 999px;
-  background: #c87d08;
-}
-
-.cl-fid-sparks--left {
-  left: calc(50% - 155px);
-}
-
-.cl-fid-sparks--left::before {
-  left: 10px;
-  height: 36px;
-  transform-origin: bottom center;
-  transform: rotate(-52deg);
-}
-
-.cl-fid-sparks--left::after {
-  right: 10px;
-  height: 44px;
-  transform-origin: bottom center;
-  transform: rotate(-22deg);
-}
-
-.cl-fid-sparks--right {
-  right: calc(50% - 155px);
-}
-
-.cl-fid-sparks--right::before {
-  left: 10px;
-  height: 44px;
-  transform-origin: bottom center;
-  transform: rotate(22deg);
-}
-
-.cl-fid-sparks--right::after {
-  right: 10px;
-  height: 36px;
-  transform-origin: bottom center;
-  transform: rotate(52deg);
-}
-
 /* Pied de section : bouton encadré par les 2 traits horizontaux */
 .cl-fidelite-foot {
-  margin-top: 32px;
+  margin-top: 24px;
   width: 100%;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 28px;
 }
 
-.cl-fidelite-foot::before,
-.cl-fidelite-foot::after {
-  content: "";
-  flex: 1;
-  height: 1.5px;
-  background: rgba(200, 125, 8, 0.55);
-}
