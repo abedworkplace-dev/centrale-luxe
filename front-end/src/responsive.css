@@ -136,6 +136,80 @@
     }
 
 
+    /* --- Central Luxe Fidélité --- */
+    .cl-fidelite {
+        padding: 64px 0 76px;
+    }
+
+    .cl-fidelite-stage {
+        min-height: 460px;
+    }
+
+    .cl-fidelite-center {
+        max-width: 640px;
+        height: 460px;
+    }
+
+    .cl-fid-sparks {
+        top: 170px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .cl-fid-sparks--left {
+        left: calc(50% - 96px);
+    }
+
+    .cl-fid-sparks--right {
+        right: calc(50% - 96px);
+    }
+
+    .cl-fid-card {
+        width: clamp(235px, 34vw, 290px);
+        padding: 14px 15px;
+        border-radius: 16px;
+        gap: 11px;
+        background: rgba(255, 255, 255, 0.72);
+    }
+
+    .cl-fid-card--1 {
+        top: 30px;
+        left: 0;
+    }
+
+    .cl-fid-card--2 {
+        top: 30px;
+        right: 0;
+    }
+
+    .cl-fid-card--3 {
+        bottom: 36px;
+        left: 0;
+    }
+
+    .cl-fid-card--4 {
+        bottom: 36px;
+        right: 0;
+    }
+
+    .cl-fid-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        border-radius: 10px;
+    }
+
+    .cl-fid-body strong {
+        font-size: 15px;
+        margin-bottom: 3px;
+    }
+
+    .cl-fid-body p {
+        font-size: 12.5px;
+        line-height: 18px;
+    }
+
+
 
 
 
@@ -205,6 +279,57 @@
         font-size: 80px;
         line-height: 90px;
     }
+
+
+    /* --- Central Luxe Fidélité --- */
+    .cl-fidelite-stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: space-between;
+        gap: 18px 64px;
+        min-height: 450px;
+        padding: 28px 0 24px;
+    }
+
+    .cl-fidelite-center {
+        position: absolute;
+        top: 0%;
+        left: 55%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 800px;
+        height: 100%;
+        margin-top: 0;
+        z-index: 1;
+    }
+
+    .cl-fid-sparks {
+        top: 165px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .cl-fid-sparks--left {
+        left: calc(50% - 88px);
+    }
+
+    .cl-fid-sparks--right {
+        right: calc(50% - 88px);
+    }
+
+    .cl-fid-card {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.3);
+        -webkit-backdrop-filter: blur(4px) saturate(140%);
+        backdrop-filter: blur(4px) saturate(140%);
+    }
+
+
 
 
 
@@ -478,6 +603,7 @@
 
     .cl-maison-desc {
         font-size: 18px;
+        font-weight: 300;
         line-height: 28px;
         margin-bottom: 26px;
     }
@@ -496,13 +622,86 @@
     }
 
     .cl-maison-item-text strong {
-        font-size: 15px;
-        line-height: 1.25;
+        font-size: 14px;
     }
 
     .cl-maison-item-text span {
         font-size: 11.5px;
-        line-height: 1.35;
+        line-height: 22px;
+    }
+
+
+    /* --- Central Luxe Fidélité --- */
+    .cl-fidelite {
+        padding: 48px 0 56px;
+    }
+
+    .cl-fidelite-head {
+        margin: 0 auto 20px;
+    }
+
+    .cl-fidelite-title {
+        font-size: 28px;
+        margin-bottom: 0;
+    }
+
+    .cl-fidelite-stage {
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 12px;
+        min-height: auto;
+        padding: 300px 0 8px;
+    }
+
+    .cl-fidelite-center {
+        width: 460px;
+        max-width: none;
+        height: 330px;
+    }
+
+    .cl-fid-sparks {
+        top: 126px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .cl-fid-sparks--left {
+        left: calc(50% - 76px);
+    }
+
+    .cl-fid-sparks--right {
+        right: calc(50% - 76px);
+    }
+
+    .cl-fid-card {
+        width: 92%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.84);
+    }
+
+    .cl-fid-card--1,
+    .cl-fid-card--3 {
+        justify-self: start;
+    }
+
+    .cl-fid-card--2,
+    .cl-fid-card--4 {
+        justify-self: end;
+    }
+
+    .cl-fid-body strong {
+        font-size: 15.5px;
+    }
+
+    .cl-fid-body p {
+        font-size: 13px;
+        line-height: 19px;
+    }
+
+    .cl-fidelite-foot {
+        margin-top: 20px;
     }
 
 
