@@ -41,6 +41,8 @@
 
 
 
+
+
     /* --- Page Détails Produit (PDP) --- */
     .cl-pdp {
         margin-top: 100px;
@@ -106,6 +108,35 @@
         gap: 20px;
         row-gap: 36px;
     }
+
+
+    /* --- Notre Maison --- */
+    .cl-maison {
+        padding: 72px 0;
+    }
+
+    /* Filtre blanc progressif sur l'image pour garder le texte lisible */
+    .cl-maison-backdrop::after {
+        background:
+            linear-gradient(90deg,
+                rgba(255, 255, 255, 0.96) 0%,
+                rgba(255, 255, 255, 0.88) 48%,
+                rgba(255, 255, 255, 0.65) 76%,
+                rgba(255, 255, 255, 0.38) 100%),
+            linear-gradient(180deg,
+                transparent 0%,
+                transparent 80%,
+                rgba(255, 255, 255, 0.82) 92%,
+                #ffffff 100%);
+    }
+
+    .cl-maison-bg {
+        top: 0;
+
+    }
+
+
+
 
 
     /* Toujours visible sur tablette/mobile (pas de survol tactile) */
@@ -424,6 +455,62 @@
     .cl-product-actions {
         justify-content: right;
     }
+
+
+
+    /* --- Notre Maison --- */
+    .cl-maison {
+        padding: 52px 0;
+    }
+
+    .cl-maison-backdrop::after {
+        background:
+            linear-gradient(90deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(255, 255, 255, 0.86) 55%,
+                rgba(255, 255, 255, 0.72) 100%),
+            linear-gradient(180deg,
+                transparent 0%,
+                transparent 80%,
+                rgba(255, 255, 255, 0.85) 92%,
+                #ffffff 100%);
+    }
+
+    .cl-maison-title {
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+
+    .cl-maison-desc {
+        font-size: 18px;
+        line-height: 28px;
+        margin-bottom: 26px;
+    }
+
+    .cl-maison-list {
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .cl-maison-icon-box {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+    }
+
+    .cl-maison-item-text strong {
+        font-size: 13.5px;
+        line-height: 1.25;
+    }
+
+    .cl-maison-item-text span {
+        font-size: 11.5px;
+        line-height: 1.35;
+    }
+
+
 
     /* --- Page FAQ --- */
     .cl-faq-head {
