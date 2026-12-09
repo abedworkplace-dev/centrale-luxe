@@ -476,11 +476,6 @@
                 #ffffff 100%);
     }
 
-    .cl-maison-title {
-        font-size: 30px;
-        margin-bottom: 14px;
-    }
-
     .cl-maison-desc {
         font-size: 18px;
         line-height: 28px;
@@ -501,7 +496,7 @@
     }
 
     .cl-maison-item-text strong {
-        font-size: 13.5px;
+        font-size: 15px;
         line-height: 1.25;
     }
 
