@@ -242,10 +242,7 @@
         padding-bottom: 52px;
     }
 
-    .cl-footer-heading {
-        font-size: 21px;
-        margin-bottom: 14px;
-    }
+    
 
     .cl-footer-contact p,
     .cl-footer-nav,
@@ -256,6 +253,22 @@
     .cl-footer-contact a {
         overflow-wrap: anywhere;
     }
+
+    /* --- Footer --- */
+
+
+    .cl-footer-top {
+        margin-bottom: 40px;
+    }
+
+    .cl-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-bottom: 48px;
+    }
+
+
+
 
     /* --- Page Panier --- */
     .cl-cart {
@@ -362,42 +375,6 @@
         backdrop-filter: blur(4px) saturate(140%);
     }
 
-    /* --- Footer --- */
-    .cl-footer {
-        padding: 60px 0 0;
-    }
-
-    .cl-footer-top {
-        margin-bottom: 40px;
-    }
-
-    .cl-footer-cta {
-        font-size: 42px;
-    }
-
-    .cl-footer-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-        padding-bottom: 48px;
-    }
-
-    .cl-footer-heading {
-        font-size: 22px;
-    }
-
-    .cl-footer-contact p,
-    .cl-footer-nav,
-    .cl-footer-news-text {
-        font-size: 16px;
-    }
-
-    .cl-footer-bottom {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        gap: 8px;
-        padding: 22px 0;
-    }
 }
 
 /* =========================================================
@@ -801,9 +778,8 @@
     }
 
     .cl-footer-cta {
-        font-size: clamp(28px, 8.2vw, 36px);
+        font-size: 30px;
         gap: 10px;
-        line-height: 1.12;
     }
 
     .cl-footer-grid {
@@ -830,6 +806,14 @@
 
     .cl-footer-copyright {
         font-size: 13.5px;
+    }
+
+    .cl-footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 22px 0;
     }
 
     /* --- Page FAQ --- */
