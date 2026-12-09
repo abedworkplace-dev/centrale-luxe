@@ -39,26 +39,7 @@
         padding: 10px 18px;
     }
 
-    /* --- Hero --- 
-    .cl-hero {
-        min-height: clamp(620px, 92vh, 840px);
-        padding: 150px 0 72px;
-    }
 
-    .cl-hero-bright-title {
-        font-size: 92px;
-        margin-bottom: 22px;
-    }
-
-    .cl-hero-badges {
-        grid-template-columns: repeat(3, minmax(200px, 240px));
-        gap: 16px;
-        margin-top: 38px;
-    }
-
-    .cl-hero-outline-btn {
-        margin-top: 46px;
-    }*/
 
     /* --- Page Détails Produit (PDP) --- */
     .cl-pdp {
@@ -110,21 +91,31 @@
 
 
 
-    /* --- Collection --- */
+    /* --- Collection & Cartes Produits --- */
+    .cl-collection {
+        padding: 56px 0;
+    }
+
+    .cl-sec-head {
+        margin-bottom: 38px;
+        padding-bottom: 16px;
+    }
+
     .cl-collection-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        row-gap: 36px;
     }
 
-    /* --- Page Détails Produit (PDP) --- */
-    .cl-pdp {
-        grid-template-columns: 1fr;
+
+    /* Toujours visible sur tablette/mobile (pas de survol tactile) */
+    .cl-product-heart {
+        opacity: 1;
+        transform: scale(1);
     }
 
-    .cl-pdp-gallery,
-    .cl-pdp-info {
-        max-width: 600px;
-        margin: 0 auto;
-        width: 100%;
+    .cl-actions {
+        margin-top: 40px;
     }
 
     /* --- Page Panier --- */
@@ -183,6 +174,8 @@
         font-size: 80px;
         line-height: 90px;
     }
+
+
 
     /* --- Footer --- */
     .cl-footer-grid {
@@ -295,7 +288,7 @@
         line-height: 28px;
     }
 
-    .cl-hero-outline-btn{
+    .cl-hero-outline-btn {
         margin-top: 30px;
     }
 
@@ -309,36 +302,119 @@
     }
 
     /* --- Collection & Cartes Produits --- */
+    .cl-collection {
+        padding: 44px 0;
+    }
+
+    .cl-sec-head {
+        padding-bottom: 14px;
+        margin-bottom: 26px;
+    }
+
+    .cl-sec-num {
+        font-size: 12px;
+    }
+
+    .cl-sec-title {
+        font-size: 21px;
+    }
+
+    .cl-sec-link {
+        font-size: 12px;
+        gap: 4px;
+    }
+
     .cl-collection-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        row-gap: 20px;
+        gap: 12px;
+        row-gap: 24px;
     }
 
     .cl-product-card {
-        position: relative;
-        background: #F7F4EF;
-        border-radius: 8px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-        padding: 10px 0px 30px 0px;
-        cursor: pointer;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
     }
 
     .cl-product-img-wrap {
-        margin-bottom: 0px;
+        height: 300px;
+        border-radius: 14px;
     }
 
     .cl-product-img {
-        width: 80%;
-        height: 80%;
+        width: 72%;
+        height: 72%;
     }
 
-    .cl-product-info {
-        padding-top: 0px;
+    .cl-product-cutout {
+        padding: 0 0 6px 6px;
+        border-bottom-left-radius: 16px;
+    }
+
+    .cl-product-cutout::before,
+    .cl-product-cutout::after {
+        width: 14px;
+        height: 14px;
+        background: radial-gradient(circle at 0 100%, transparent 14px, #ffffff 14.5px);
+    }
+
+    .cl-product-badge {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+
+    .cl-product-heart {
+        top: 10px;
+        left: 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .cl-product-heart .i {
+        font-size: 16px !important;
+    }
+
+    .cl-product-heart.is-active .i {
+        font-size: 14px !important;
     }
 
     .cl-product-cart-btn {
-        margin-bottom: -35px;
+        bottom: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        margin-bottom: 0;
+    }
+
+    .cl-product-cart-btn .i {
+        font-size: 18px;
+    }
+
+    .cl-product-info {
+        padding: 12px 2px 0;
+    }
+
+    .cl-product-name {
+        font-size: 13.5px;
+        letter-spacing: 0.2px;
+        margin: 0 0 8px;
+        padding-bottom: 8px;
+    }
+
+    .cl-product-price {
+        font-size: 15px;
+    }
+
+    .cl-actions {
+        margin-top: 32px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .cl-pagination {
+        margin-top: 32px;
+        gap: 6px;
     }
 
     .cl-product-discover {
