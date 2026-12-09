@@ -39,9 +39,18 @@
         padding: 10px 18px;
     }
 
+    /* --- Footer --- */
+    .cl-footer {
+        padding: 80px 0 0;
+    }
 
+    .cl-footer-top {
+        margin-bottom: 54px;
+    }
 
-
+    .cl-footer-cta {
+        font-size: 64px;
+    }
 
     /* --- Page Détails Produit (PDP) --- */
     .cl-pdp {
@@ -91,8 +100,6 @@
         display: none;
     }
 
-
-
     /* --- Collection & Cartes Produits --- */
     .cl-collection {
         padding: 56px 0;
@@ -108,7 +115,6 @@
         gap: 20px;
         row-gap: 36px;
     }
-
 
     /* --- Notre Maison --- */
     .cl-maison {
@@ -132,9 +138,7 @@
 
     .cl-maison-bg {
         top: 0;
-
     }
-
 
     /* --- Central Luxe Fidélité --- */
     .cl-fidelite {
@@ -209,10 +213,6 @@
         line-height: 18px;
     }
 
-
-
-
-
     /* Toujours visible sur tablette/mobile (pas de survol tactile) */
     .cl-product-heart {
         opacity: 1;
@@ -221,6 +221,40 @@
 
     .cl-actions {
         margin-top: 40px;
+    }
+
+    /* --- Footer --- */
+    .cl-footer {
+        padding: 68px 0 0;
+    }
+
+    .cl-footer-top {
+        margin-bottom: 46px;
+    }
+
+    .cl-footer-cta {
+        font-size: 52px;
+        gap: 12px;
+    }
+
+    .cl-footer-grid {
+        gap: 24px;
+        padding-bottom: 52px;
+    }
+
+    .cl-footer-heading {
+        font-size: 21px;
+        margin-bottom: 14px;
+    }
+
+    .cl-footer-contact p,
+    .cl-footer-nav,
+    .cl-footer-news-text {
+        font-size: 15px;
+    }
+
+    .cl-footer-contact a {
+        overflow-wrap: anywhere;
     }
 
     /* --- Page Panier --- */
@@ -269,8 +303,6 @@
     .cl-contactus-submit {
         margin: 0;
     }
-
-    
 }
 
 /* =========================================================
@@ -281,7 +313,6 @@
         font-size: 80px;
         line-height: 90px;
     }
-
 
     /* --- Central Luxe Fidélité --- */
     .cl-fidelite-stage {
@@ -331,16 +362,41 @@
         backdrop-filter: blur(4px) saturate(140%);
     }
 
-
-
-
-
-
-
     /* --- Footer --- */
+    .cl-footer {
+        padding: 60px 0 0;
+    }
+
+    .cl-footer-top {
+        margin-bottom: 40px;
+    }
+
+    .cl-footer-cta {
+        font-size: 42px;
+    }
+
     .cl-footer-grid {
         grid-template-columns: 1fr;
         gap: 36px;
+        padding-bottom: 48px;
+    }
+
+    .cl-footer-heading {
+        font-size: 22px;
+    }
+
+    .cl-footer-contact p,
+    .cl-footer-nav,
+    .cl-footer-news-text {
+        font-size: 16px;
+    }
+
+    .cl-footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+        padding: 22px 0;
     }
 }
 
@@ -435,9 +491,6 @@
         font-size: 9.5px;
     }
 
-
-
-
     .cl-hero-bright-title {
         font-size: 65px;
         line-height: 60px;
@@ -451,9 +504,6 @@
     .cl-hero-outline-btn {
         margin-top: 30px;
     }
-
-
-
 
     /* --- Inner Hero --- */
     .cl-innerhero-title {
@@ -585,8 +635,6 @@
         justify-content: right;
     }
 
-
-
     /* --- Notre Maison --- */
     .cl-maison {
         padding: 52px 0;
@@ -633,7 +681,6 @@
         font-size: 11.5px;
         line-height: 22px;
     }
-
 
     /* --- Central Luxe Fidélité --- */
     .cl-fidelite {
@@ -694,12 +741,27 @@
         justify-self: end;
     }
 
-
-    .cl-fidelite-foot {
-        margin-top: 20px;
-        justify-content: initial;
+    /* --- Témoignages --- */
+    .cl-testimonials {
+        padding: 64px 0 76px;
     }
 
+    .cl-t-wrap {
+        max-width: 90%;
+        padding: 0;
+    }
+
+    .cl-t-wrap .cl-t-swiper {
+        padding: 8px 0 36px;
+    }
+
+    .cl-t-swiper .swiper-slide,
+    .cl-t-swiper .swiper-slide-active {
+        transform: none;
+        opacity: 1;
+    }
+
+    /* --- Bannière CTA Finale --- */
     .cl-cta-banner-title {
         font-size: 50px;
     }
@@ -729,6 +791,46 @@
         line-height: 28px;
     }
 
+    /* --- Footer --- */
+    .cl-footer {
+        padding: 52px 0 0;
+    }
+
+    .cl-footer-top {
+        margin-bottom: 34px;
+    }
+
+    .cl-footer-cta {
+        font-size: clamp(28px, 8.2vw, 36px);
+        gap: 10px;
+        line-height: 1.12;
+    }
+
+    .cl-footer-grid {
+        gap: 32px;
+        padding-bottom: 40px;
+    }
+
+    .cl-footer-heading {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .cl-footer-contact p,
+    .cl-footer-nav,
+    .cl-footer-news-text {
+        font-size: 15px;
+    }
+
+    .cl-footer-news-form {
+        width: 100%;
+        max-width: 320px;
+        box-sizing: border-box;
+    }
+
+    .cl-footer-copyright {
+        font-size: 13.5px;
+    }
 
     /* --- Page FAQ --- */
     .cl-faq-head {

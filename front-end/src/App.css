@@ -532,16 +532,6 @@ header.scrolled .cl-menu {
   transition: color 0.25s ease;
 }
 
-.cl-contact-float:hover {
-  transform: translateY(-3px);
-  background: #c87d08;
-  border-color: #c87d08;
-  color: #ffffff;
-}
-
-.cl-contact-float:hover .cl-contact-icon {
-  color: #ffffff;
-}
 
 /* =========================================================
    5. HERO ACCUEIL
