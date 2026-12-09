@@ -329,6 +329,8 @@
         backdrop-filter: blur(4px) saturate(140%);
     }
 
+    
+
 
 
 
@@ -678,7 +680,6 @@
         padding: 14px 16px;
         border-radius: 16px;
         gap: 12px;
-        background: rgba(255, 255, 255, 0.84);
     }
 
     .cl-fid-card--1,
@@ -691,19 +692,31 @@
         justify-self: end;
     }
 
-    .cl-fid-body strong {
-        font-size: 15.5px;
-    }
-
-    .cl-fid-body p {
-        font-size: 13px;
-        line-height: 19px;
-    }
 
     .cl-fidelite-foot {
         margin-top: 20px;
+        justify-content: initial;
     }
 
+    .cl-cta-banner-title {
+        font-size: 50px;
+    }
+
+    .cl-cta-banner::before {
+        background:
+            radial-gradient(circle at 85% 50%,
+                rgba(200, 125, 8, 0.16) 0%,
+                transparent 55%),
+            linear-gradient(90deg,
+                rgba(8, 6, 4, 0.94) 0%,
+                rgba(8, 6, 4, 0.82) 60%,
+                rgba(8, 6, 4, 0.68) 100%),
+            linear-gradient(180deg,
+                rgba(8, 6, 4, 0.45) 0%,
+                transparent 25%,
+                transparent 75%,
+                rgba(8, 6, 4, 0.72) 100%);
+    }
 
 
     /* --- Page FAQ --- */
