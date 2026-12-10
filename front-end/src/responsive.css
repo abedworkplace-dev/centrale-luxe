@@ -65,7 +65,30 @@
         flex-direction: row;
     }
 
-    
+
+    /* --- Page Contact --- */
+    .cl-contactus {
+        padding: 72px 0;
+    }
+
+    .cl-contactus-grid {
+        gap: 36px;
+    }
+
+    .cl-contactus-visual {
+        --cl-circle: 370px;
+        max-width: 420px;
+        min-height: 440px;
+    }
+
+    .cl-contactus-form {
+        padding: 32px;
+    }
+
+
+
+
+
 }
 
 /* =========================================================
@@ -245,7 +268,7 @@
         padding-bottom: 52px;
     }
 
-    
+
 
     .cl-footer-contact p,
     .cl-footer-nav,
@@ -308,21 +331,74 @@
     }
 
     /* --- Page Contact --- */
+    .cl-contactus {
+        padding: 64px 0;
+    }
+
+    .cl-contactus-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
     .cl-contactus-form {
-        order: 1;
-    }
-
-    .cl-contactus-info {
         order: 2;
+        padding: 32px 28px;
+        max-width: 680px;
+        width: 100%;
+        margin: 0 auto;
     }
 
-    .cl-contactus-submit {
-        margin: 0;
+    .cl-contactus-visual {
+        --cl-circle: 350px;
+        order: 1;
+        max-width: 410px;
+        min-height: 420px;
+        height: 420px;
     }
 
 
 
-    
+    /* --- Page FAQ --- */
+    .cl-faq {
+        padding: 64px 0 72px;
+    }
+
+    .cl-faq-item {
+        padding: 6px 22px;
+    }
+
+    .cl-faq-question {
+        gap: 16px;
+        padding: 18px 0;
+    }
+
+    .cl-faq-question-text {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .cl-faq-answer-inner p {
+        font-size: 16px;
+        line-height: 25px;
+        padding: 0 46px 20px 62px;
+    }
+
+    .cl-faq-more {
+        padding: 30px 32px;
+    }
+
+    .cl-faq-more h3 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .cl-faq-more p {
+        font-size: 16px;
+        line-height: 25px;
+    }
+
+
+
 }
 
 /* =========================================================
@@ -381,6 +457,29 @@
         -webkit-backdrop-filter: blur(4px) saturate(140%);
         backdrop-filter: blur(4px) saturate(140%);
     }
+
+    /* --- Page Contact --- */
+    .cl-contactus {
+        padding: 56px 0;
+    }
+
+    .cl-contactus-grid {
+        gap: 32px;
+    }
+
+    .cl-contactus-visual {
+        --cl-circle: 320px;
+        max-width: 370px;
+        min-height: 390px;
+        height: 390px;
+    }
+
+    .cl-contactus-bubble {
+        width: 68px;
+        height: 64px;
+        font-size: 22px;
+    }
+
 
 }
 
@@ -1165,5 +1264,113 @@
     /* --- Modal Panier --- */
     .modal-panier {
         padding: 10px;
+    }
+
+
+    /* --- Page Contact --- */
+    .cl-contactus {
+        padding: 48px 0;
+    }
+
+    .cl-contactus-grid {
+        gap: 28px;
+    }
+
+    .cl-contactus-form {
+        padding: 24px 18px;
+        border-radius: 16px;
+        gap: 16px;
+    }
+
+    .cl-contactus-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cl-contactus-field textarea {
+        min-height: 120px;
+    }
+
+    .cl-contactus-btn {
+        margin: 6px auto 0;
+    }
+
+
+
+    .cl-contactus-avatar {
+        height: calc(var(--cl-circle) + 60px);
+    }
+
+    .cl-contactus-bubble {
+        width: 58px;
+        height: 54px;
+        font-size: 20px;
+        border-radius: 12px;
+        left: 0;
+    }
+
+
+
+    /* --- Page FAQ --- */
+    .cl-faq {
+        padding: 48px 0 56px;
+    }
+
+    .cl-faq-item {
+        padding: 2px 16px;
+        border-radius: 16px;
+    }
+
+    .cl-faq-question {
+        gap: 12px;
+        padding: 16px 0;
+    }
+
+    .cl-faq-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+    }
+
+    .cl-faq-icon svg {
+        font-size: 19px;
+    }
+
+    .cl-faq-question-text {
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .cl-faq-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+    .cl-faq-toggle svg {
+        font-size: 16px;
+    }
+
+    .cl-faq-answer-inner p {
+        font-size: 15px;
+        line-height: 25px;
+        font-weight: 200;
+        padding: 0 4px 18px 4px;
+    }
+
+    .cl-faq-more {
+        padding: 24px 18px;
+        border-radius: 16px;
+        gap: 16px;
+    }
+
+    .cl-faq-more h3 {
+        font-size: 21px;
+        line-height: 28px;
+    }
+
+    .cl-faq-more p {
+        font-size: 14.5px;
+        line-height: 23px;
+        font-weight: 300;
     }
 }
