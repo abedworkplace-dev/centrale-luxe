@@ -1,6 +1,7 @@
 // src/contact.jsx
 import React, { useState } from 'react';
-import { FaInstagram, FaFacebookF, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { BsHeadset } from "react-icons/bs";
+import { FiArrowRight } from "react-icons/fi";
 import Swal from 'sweetalert2';
 import SEO from './seo';
 
@@ -104,43 +105,41 @@ export default function Contact() {
 
             <section className="cl-contactus">
                 <div className="container">
-                    <div className='title-page'>
-                        <h2 className="cl-section-title">Échangeons Ensemble</h2>
-                        <p className="cl-section-sub-title">L’élégance commence par <span>une relation de confiance</span></p>
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">01</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Échangeons <span>Ensemble</span></h2>
+                        </div>
+                    </div>
+
+                    <div className="cl-fidelite-head">
+                        <h3 className="cl-fidelite-title">
+                            Nous sommes à votre <span>écoute</span>
+                        </h3>
                     </div>
 
                     <div className="cl-contactus-grid">
-                        <div className="cl-contactus-info">
-                            <div className="cl-contactus-item">
-                                <span className="cl-contactus-label">Email </span>
-                                <p>centralluxecontact@gmail.com</p>
+                        {/* Visuel gauche : PNG sans fond dans le cercle */}
+                        <div className="cl-contactus-visual">
+                            <div className="cl-contactus-circle" aria-hidden="true" />
+
+                            <div className="cl-contactus-avatar">
+                                <img
+                                    src="/01.png"
+                                    alt="Conseillère Central Luxe au téléphone"
+                                />
                             </div>
 
-                            <div className="cl-contactus-item">
-                                <span className="cl-contactus-label">Téléphone </span>
-                                <p>+33 1 00 00 00 00</p>
-                            </div>
-
-                            <div className="cl-contactus-item">
-                                <span className="cl-contactus-label">Localisation </span>
-                                <p>14 rue de la Paix 75002 Paris, France</p>
-                            </div>
-
-                            <div>
-                                <span className="cl-contactus-label">Follow us</span>
-                                <div className="cl-contactus-socials">
-                                    <a className="cl-contactus-social" target='_blank' rel="noreferrer" href="https://www.tiktok.com/@central.luxe"><FaTiktok /></a>
-                                    <a className="cl-contactus-social" target='_blank' rel="noreferrer" href="https://wa.me/message/R4PMXGWSUYASJ1"><FaWhatsapp /></a>
-                                    <a className="cl-contactus-social" target='_blank' rel="noreferrer" href="https://www.facebook.com/share/1EVFnjrzhC/"><FaFacebookF /></a>
-                                    <a className="cl-contactus-social" target='_blank' rel="noreferrer" href="https://www.instagram.com/centralluxe1"><FaInstagram /></a>
-                                </div>
+                            <div className="cl-contactus-bubble" aria-hidden="true">
+                                <BsHeadset />
                             </div>
                         </div>
 
+                        {/* Formulaire à droite */}
                         <form className="cl-contactus-form" onSubmit={handleSubmit}>
                             <div className="cl-contactus-row">
                                 <div className="cl-contactus-field">
-                                    <label htmlFor="name">Nom & Prénoms</label>
+                                    <label htmlFor="name">Nom &amp; Prénom</label>
                                     <input
                                         id="name"
                                         type="text"
@@ -151,26 +150,26 @@ export default function Contact() {
                                     />
                                 </div>
                                 <div className="cl-contactus-field">
-                                    <label htmlFor="email">Adresse email</label>
+                                    <label htmlFor="email">Adresse e-mail</label>
                                     <input
                                         id="email"
                                         type="email"
                                         required
                                         value={formData.email}
                                         onChange={handleChange}
-                                        placeholder="Votre adresse email"
+                                        placeholder="exemple@email.com"
                                     />
                                 </div>
                             </div>
 
                             <div className="cl-contactus-field">
-                                <label htmlFor="subject">Votre sujet</label>
+                                <label htmlFor="subject">Sujet</label>
                                 <input
                                     id="subject"
                                     type="text"
                                     value={formData.subject}
                                     onChange={handleChange}
-                                    placeholder="Le sujet de votre message"
+                                    placeholder="Objet de votre message"
                                 />
                             </div>
 
@@ -181,12 +180,13 @@ export default function Contact() {
                                     required
                                     value={formData.message}
                                     onChange={handleChange}
-                                    placeholder="Votre message"
+                                    placeholder="Écrivez votre message..."
                                 />
                             </div>
 
-                            <button type="submit" className="cl-contactus-submit" disabled={loading}>
+                            <button type="submit" className="btn-secondary cl-contactus-btn" disabled={loading}>
                                 {loading ? 'Envoi en cours...' : 'Envoyer le message'}
+                                <span><FiArrowRight /></span>
                             </button>
                         </form>
                     </div>

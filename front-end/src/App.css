@@ -1065,7 +1065,6 @@ header.scrolled .cl-menu {
   opacity: 0.4;
   cursor: not-allowed;
 }
-
 /* =========================================================
    8. SECTION NOTRE MAISON
    ========================================================= */
@@ -1076,70 +1075,15 @@ header.scrolled .cl-menu {
 }
 
 .cl-maison-stage {
-  position: relative;
-  min-height: 520px;
-  padding: 20px 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.10fr 0.90fr;
+  gap: 52px;
   align-items: center;
-}
-
-.cl-maison-backdrop {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.cl-maison-orbit {
-  position: absolute;
-  right: -40px;
-  top: 52%;
-  transform: translateY(-50%);
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(200, 125, 8, 0.36);
-  -webkit-mask-image: linear-gradient(155deg,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.2) 60%,
-      transparent 100%);
-  mask-image: linear-gradient(155deg,
-      rgba(0, 0, 0, 0.85) 0%,
-      rgba(0, 0, 0, 0.2) 60%,
-      transparent 100%);
-  z-index: 1;
-}
-
-.cl-maison-bg {
-  position: absolute;
-  top: -45px;
-  right: -70px;
-  bottom: 0;
-  width: 60%;
-  z-index: 2;
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-}
-
-.cl-maison-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(180deg,
-      transparent 0%,
-      transparent 82%,
-      rgba(255, 255, 255, 0.78) 93%,
-      #ffffff 100%);
+  padding-top: 100px;
 }
 
 .cl-maison-left {
-  position: relative;
-  z-index: 2;
   width: 100%;
-  max-width: 720px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1214,6 +1158,83 @@ header.scrolled .cl-menu {
   font-size: 15px;
   font-weight: 400;
   color: rgba(0, 0, 0, 0.8);
+}
+
+/* --- Colonne droite : style Contact (cercle + PNG détouré) --- */
+.cl-maison-visual {
+  --cl-maison-circle: 500px;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  min-height: 510px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.cl-maison-circle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--cl-maison-circle);
+  height: var(--cl-maison-circle);
+  border-radius: 50%;
+  background: #f9dfc1;
+  z-index: 0;
+}
+
+.cl-maison-avatar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: var(--cl-maison-circle);
+  height: calc(var(--cl-maison-circle) + 150px);
+  border-radius: 0 0 calc(var(--cl-maison-circle) / 2) calc(var(--cl-maison-circle) / 2);
+  overflow: hidden;
+  background: transparent;
+}
+
+.cl-maison-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.cl-maison-bubble {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 78px;
+  height: 74px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 18, 16, 0.08);
+  box-shadow: 0 8px 24px rgba(20, 18, 16, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c87d08;
+  font-size: 26px;
+}
+
+.cl-maison-bubble::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-right: 1px solid rgba(20, 18, 16, 0.08);
+  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+  transform: rotate(45deg);
+  border-bottom-right-radius: 3px;
 }
 
 /* =========================================================
@@ -2475,7 +2496,6 @@ header.scrolled .cl-menu {
    ========================================================= */
 .cl-footer {
   background:
-    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(200, 125, 8, 0.08) 0%, transparent 70%),
     #080604;
   padding: 96px 0 0;
   color: #ffffff;
@@ -3879,134 +3899,165 @@ header.scrolled .cl-menu {
    18. PAGE CONTACT
    ========================================================= */
 .cl-contactus {
-  padding: 80px 0;
+  padding: 90px 0;
+  background: #ffffff;
 }
 
 .cl-contactus-grid {
   display: grid;
-  grid-template-columns: 0.5fr 1fr;
-  gap: 60px;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 52px;
+  align-items: stretch;
+  padding-top: 30px;
 }
 
-.cl-contactus-item {
-  margin-bottom: 20px;
+/* --- Colonne gauche : personne sans fond qui dépasse en haut et épouse le cercle en bas --- */
+.cl-contactus-visual {
+  --cl-circle: 430px;
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  min-height: 500px;
+  height: 100%;
+  margin: 0 auto;
 }
 
-.cl-contactus-label {
+.cl-contactus-circle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--cl-circle);
+  height: var(--cl-circle);
+  border-radius: 50%;
+  background: #f9dfc1;
+  z-index: 0;
+}
+
+.cl-contactus-avatar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: var(--cl-circle);
+  height: calc(var(--cl-circle) + 120px);
+  border-radius: 0 0 calc(var(--cl-circle) / 2) calc(var(--cl-circle) / 2);
+  overflow: hidden;
+  background: transparent;
+}
+
+.cl-contactus-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
   display: block;
-  font-size: 18px;
-  color: black;
-  font-weight: 600;
-  margin-bottom: 6px;
 }
 
-.cl-contactus-item p {
-  font-size: 15px;
-  line-height: 25px;
-  color: rgba(0, 0, 0, 0.8);
-  margin: 0;
-}
-
-.cl-contactus-socials {
-  display: flex;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.cl-contactus-social {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: black;
-  color: #fff;
+.cl-contactus-bubble {
+  position: absolute;
+  left: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 78px;
+  height: 74px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 18, 16, 0.08);
+  box-shadow: 0 8px 24px rgba(20, 18, 16, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
+  color: #c87d08;
+  font-size: 26px;
 }
 
-.cl-contactus-social svg {
-  font-size: 16px;
+.cl-contactus-bubble::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-right: 1px solid rgba(20, 18, 16, 0.08);
+  border-bottom: 1px solid rgba(20, 18, 16, 0.08);
+  transform: rotate(45deg);
+  border-bottom-right-radius: 3px;
 }
 
+/* --- Colonne droite : formulaire épuré sans ombre --- */
 .cl-contactus-form {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  padding: 38px 40px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 20px;
+  box-sizing: border-box;
 }
 
 .cl-contactus-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
 }
 
 .cl-contactus-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .cl-contactus-field label {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: black;
+  color: #141210;
 }
 
 .cl-contactus-field input,
 .cl-contactus-field textarea {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: #f7f4ef;
-  padding: 15px 16px;
-  font-size: 13px;
-  color: black;
-  transition: border-color 200ms ease;
+  font-family: inherit;
+  border: 1px solid rgba(20, 18, 16, 0.1);
+  border-radius: 10px;
+  background: #f9f8f5;
+  padding: 13px 15px;
+  font-size: 14px;
+  color: #141210;
+  transition: border-color 200ms ease, background 200ms ease;
 }
 
 .cl-contactus-field input::placeholder,
 .cl-contactus-field textarea::placeholder {
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(20, 18, 16, 0.42);
 }
 
 .cl-contactus-field textarea {
-  min-height: 150px;
+  min-height: 140px;
   resize: vertical;
 }
 
 .cl-contactus-field input:focus,
 .cl-contactus-field textarea:focus {
   outline: none;
+  background: #ffffff;
   border-color: #c87d08;
 }
 
-.cl-contactus-submit {
-  width: 50%;
-  padding: 16px;
-  border: none;
-  border-radius: 6px;
-  background: #c87d08;
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  margin: 0 auto;
+.cl-contactus-btn {
+  font-family: inherit;
+  margin-top: 6px;
 }
 
-@media (max-width: 900px) {
-  .cl-contactus-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-}
-
-@media (max-width: 560px) {
-  .cl-contactus-row {
-    grid-template-columns: 1fr;
-  }
+.cl-contactus-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* =========================================================

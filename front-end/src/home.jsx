@@ -305,19 +305,7 @@ function Home() {
                         </div>
                     </div>
 
-                    {/* L'image et le contenu commencent uniquement SOUS .cl-sec-head */}
                     <div className="cl-maison-stage">
-                        <div className="cl-maison-backdrop" aria-hidden="true">
-                            <div
-                                className="cl-maison-bg"
-                                style={{
-                                    backgroundImage:
-                                        "url('/erasebg-transformed.png')",
-                                }}
-                            />
-                            <span className="cl-maison-orbit" />
-                        </div>
-
                         <div className="cl-maison-left">
                             <h3 className="cl-maison-title">
                                 Le style et la qualité,
@@ -326,10 +314,9 @@ function Home() {
 
                             <p className="cl-maison-desc">
                                 Central Luxe est née d’une conviction simple : porter une belle montre ne devrait pas être un privilège. Nous sélectionnons chaque modèle pour son allure, sa fiabilité et sa qualité.
-                                
 
                                 Nous vous proposons des montres qui allient raffinement et prix juste, pour sublimer votre style ou offrir un cadeau précieux.
-                                
+
                                 Central Luxe, bien plus qu’une montre : votre signature.
                             </p>
 
@@ -367,6 +354,20 @@ function Home() {
                                 Découvrir la boutique
                                 <span><FiArrowRight /></span>
                             </Link>
+                        </div>
+
+                        {/* Visuel à droite style Contact : PNG sans fond dans le cercle */}
+                        <div className="cl-maison-visual">
+                            <div className="cl-maison-circle" aria-hidden="true" />
+
+                            <div className="cl-maison-avatar">
+                                <img
+                                    src="/02.png"
+                                    alt="Élégance horlogère Central Luxe"
+                                />
+                            </div>
+
+                            
                         </div>
                     </div>
                 </div>
