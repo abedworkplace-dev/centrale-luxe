@@ -1094,7 +1094,253 @@
         font-size: 13.5px;
     }
 
-    
+    /* --- Page Panier --- */
+    .cl-cart-section {
+        padding: 44px 0 64px;
+    }
+
+    .cl-cart {
+        gap: 36px;
+    }
+
+    .cl-cart-empty {
+        padding: 40px 20px;
+        border-radius: 16px;
+    }
+
+    .cl-cart-empty h3 {
+        font-size: 20px;
+    }
+
+    .cl-cart-empty p {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .cl-cart-head {
+        padding-bottom: 14px;
+    }
+
+    .cl-cart-title {
+        font-size: 24px;
+    }
+
+    .cl-cart-title sup {
+        font-size: 15px;
+    }
+
+    .cl-cart-item {
+        position: relative;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 20px 0;
+    }
+
+    .cl-cart-item-img {
+        width: 76px;
+        height: 76px;
+        border-radius: 12px;
+    }
+
+    .cl-cart-item-body {
+        flex: 1;
+        min-width: 0;
+        padding-right: 34px;
+    }
+
+    .cl-cart-item-tag {
+        font-size: 9.5px;
+        padding: 2px 8px;
+        margin-bottom: 6px;
+    }
+
+    .cl-cart-item-name {
+        font-size: 15px;
+        line-height: 1.35;
+        margin-bottom: 10px;
+    }
+
+    .cl-cart-item-variants {
+        gap: 8px;
+    }
+
+    .cl-cart-select-wrap {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .cl-cart-select-wrap select {
+        font-size: 12px;
+    }
+
+    .cl-cart-item-right {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .cl-cart-remove {
+        position: absolute;
+        top: 18px;
+        right: 0;
+    }
+
+    .cl-cart-item-bottom {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed rgba(20, 18, 16, 0.08);
+    }
+
+    .cl-cart-item-price {
+        font-size: 15.5px;
+        font-weight: 600;
+    }
+
+    .cl-cart-summary-title {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .cl-cart-summary-box {
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .cl-cart-summary-row {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .cl-cart-summary-divider {
+        margin: 16px 0;
+    }
+
+    .cl-cart-summary-total {
+        margin-bottom: 20px;
+    }
+
+    .cl-cart-summary-total span:first-child {
+        font-size: 14.5px;
+    }
+
+    .cl-cart-summary-total span:last-child {
+        font-size: 16px;
+    }
+
+    .cl-cart-promo-input {
+        min-width: 0;
+    }
+
+    .cl-cart-promo-input input {
+        font-size: 13px;
+        padding: 0 10px 0 34px;
+    }
+
+    .cl-cart-promo-btn {
+        padding: 0 14px;
+        font-size: 13.5px;
+    }
+
+    .cl-cart-checkout-primary,
+    .cl-cart-checkout-alt {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    /* --- Modale Checkout (Panier) --- */
+    .cl-modal-overlay {
+        padding: 12px;
+    }
+
+    .cl-modal-card {
+        border-radius: 20px;
+        max-height: 94vh;
+    }
+
+    .cl-modal-close {
+        top: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .cl-modal-aside {
+        padding: 24px 18px 18px;
+        gap: 14px;
+    }
+
+    .cl-modal-visual {
+        --cl-modal-circle: 170px;
+        max-width: 195px;
+        height: calc(var(--cl-modal-circle) + 52px);
+    }
+
+    .cl-modal-avatar {
+        height: calc(var(--cl-modal-circle) + 52px);
+    }
+
+    .cl-modal-bubble {
+        width: 46px;
+        height: 42px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+
+    .cl-modal-bubble::after {
+        right: 8px;
+        bottom: -5px;
+        width: 10px;
+        height: 10px;
+    }
+
+    .cl-modal-aside-info h4 {
+        font-size: 17px;
+        margin-bottom: 4px;
+    }
+
+    .cl-modal-aside-info p {
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .cl-modal-body {
+        padding: 24px 18px 28px;
+    }
+
+    .cl-checkout-form {
+        gap: 14px;
+    }
+
+    .cl-checkout-head {
+        padding-right: 0;
+    }
+
+    .cl-checkout-title {
+        font-size: 20px;
+    }
+
+    .cl-checkout-sub {
+        font-size: 13.5px;
+    }
+
+    .cl-checkout-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cl-checkout-field input,
+    .cl-checkout-field textarea {
+        padding: 11px 13px;
+    }
+
+    .cl-checkout-submit {
+        margin: 6px auto 0;
+    }
 
     /* --- Boutons & États vides (Favoris) --- */
     .cl-wish-checkout,
