@@ -86,6 +86,16 @@
     }
 
 
+    /* --- Page Panier & Modale --- */
+    .cl-cart {
+        gap: 44px;
+    }
+
+    .cl-modal-card {
+        max-width: 880px;
+    }
+
+
 
 
 
@@ -297,20 +307,63 @@
 
 
     /* --- Page Panier --- */
+    .cl-cart-section {
+        padding: 64px 0 80px;
+    }
+
     .cl-cart {
         grid-template-columns: 1fr;
         gap: 40px;
-        padding: 40px 0;
     }
 
     .cl-cart-summary {
-        max-width: 100%;
-        margin: 0 auto;
+        position: static;
         width: 100%;
     }
 
     .cl-cart-summary-box {
-        padding: 24px 20px;
+        padding: 28px 24px;
+    }
+
+    /* --- Modale Checkout (Panier) --- */
+    .cl-modal-overlay {
+        padding: 16px;
+    }
+
+    .cl-modal-card {
+        grid-template-columns: 1fr;
+        max-width: 80%;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .cl-modal-aside {
+        border-right: none;
+        border-bottom: 1px solid rgba(20, 18, 16, 0.06);
+        padding: 28px 24px 22px;
+        gap: 16px;
+    }
+
+    .cl-modal-visual {
+        --cl-modal-circle: 210px;
+        max-width: 230px;
+        height: calc(var(--cl-modal-circle) + 64px);
+    }
+
+    .cl-modal-avatar {
+        height: calc(var(--cl-modal-circle) + 64px);
+    }
+
+    .cl-modal-bubble {
+        width: 52px;
+        height: 48px;
+        font-size: 19px;
+    }
+
+    .cl-modal-body {
+        overflow-y: visible;
+        max-height: none;
+        padding: 30px 28px 34px;
     }
 
     /* --- Page Favoris (Wishlist) --- */
@@ -489,6 +542,10 @@
         font-size: 22px;
     }
 
+
+    .cl-modal-card {
+        max-width: 100%;
+    }
 
 }
 
@@ -1037,113 +1094,18 @@
         font-size: 13.5px;
     }
 
-    /* --- Page Panier --- */
-    .cl-cart {
-        padding: 30px 0 60px;
-        gap: 36px;
+    
+
+    /* --- Boutons & États vides (Favoris) --- */
+    .cl-wish-checkout,
+    .cl-wish-checkout-alt {
+        padding: 14px;
+        font-size: 14px;
     }
 
-    .cl-cart-head {
-        padding-bottom: 16px;
-        margin-bottom: 4px;
-    }
-
-    .cl-cart-title {
-        font-size: 24px;
-    }
-
-    .cl-cart-title sup {
-        font-size: 15px;
-    }
-
-    .cl-cart-item {
-        position: relative;
-        flex-wrap: wrap;
-        gap: 14px;
-        padding: 20px 0;
-    }
-
-    .cl-cart-item-img {
-        width: 72px;
-        height: 72px;
-    }
-
-    .cl-cart-item-body {
-        flex: 1;
-        min-width: 160px;
-        padding-right: 28px;
-    }
-
-    .cl-cart-item-tag {
-        font-size: 9px;
-        padding: 2px 7px;
-        margin-bottom: 8px;
-    }
-
-    .cl-cart-item-name {
-        font-size: 15px;
-        margin-bottom: 6px;
-    }
-
-    .cl-cart-item-variants {
-        gap: 10px;
-    }
-
-    .cl-cart-select-wrap {
-        font-size: 13px;
-    }
-
-    .cl-cart-select-wrap select {
-        font-size: 12px;
-        padding: 2px 14px 2px 4px;
-    }
-
-    .cl-cart-item-right {
-        width: 100%;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0;
-    }
-
-    .cl-cart-item-icons {
-        position: absolute;
-        top: 18px;
-        right: 0;
-    }
-
-    .cl-cart-item-icons svg {
-        font-size: 22px;
-    }
-
-    .cl-cart-item-bottom {
-        width: 100%;
-        justify-content: space-between;
-        padding-top: 8px;
-        border-top: 1px dashed rgba(22, 21, 19, 0.08);
-    }
-
-    .cl-cart-qty {
-        gap: 10px;
-    }
-
-    .cl-cart-summary-title {
-        font-size: 20px;
-        margin-bottom: 18px;
-    }
-
-    .cl-cart-summary-box {
-        padding: 20px 16px;
-        border-radius: 12px;
-    }
-
-    .cl-cart-summary-row,
-    .cl-cart-summary-total {
-        font-size: 13.5px;
-    }
-
-    .cl-cart-summary-total span:last-child {
-        font-size: 16px;
+    .cl-wish-empty {
+        padding: 40px 0;
+        font-size: 14px;
     }
 
     /* --- Page Favoris (Wishlist) --- */
@@ -1387,7 +1349,7 @@
 
     /* --- Page Boutique --- */
     .cl-boutique-toolbar {
-        display:flex;
+        display: flex;
         flex-direction: column;
     }
 }
