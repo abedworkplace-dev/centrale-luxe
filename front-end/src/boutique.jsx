@@ -2,10 +2,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { CiShoppingBasket, CiHeart } from "react-icons/ci";
 import { FaHeart } from "react-icons/fa";
-import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi";
-import { Link, useNavigate } from 'react-router-dom';
-import { FiSliders, FiChevronDown } from 'react-icons/fi';
-import { TbArrowsSort } from 'react-icons/tb';
+import { LuArrowUpDown, LuChevronDown, LuChevronLeft, LuChevronRight, LuCheck } from "react-icons/lu";
+import { useNavigate } from 'react-router-dom';
 import SEO from './seo';
 
 // Redux
@@ -18,7 +16,6 @@ export default function Boutique() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    // Récupération des produits et favoris depuis Redux
     const products = useSelector(selectAllProducts);
     const wishlistItems = useSelector(selectWishlistItems);
 
@@ -27,10 +24,39 @@ export default function Boutique() {
     const [activeFilter, setActiveFilter] = useState('tous');
     const [sortBy, setSortBy] = useState('recommandes');
 
+    const [sortOpen, setSortOpen] = useState(false);
+    const sortRef = useRef(null);
+
+    const sortOptions = [
+        { id: 'recommandes', label: 'Recommandés' },
+        { id: 'nouveautes', label: 'Nouveautés' },
+        { id: 'prix-asc', label: 'Prix croissant' },
+        { id: 'prix-desc', label: 'Prix décroissant' },
+    ];
+
+    const activeSortLabel = sortOptions.find((o) => o.id === sortBy)?.label || 'Recommandés';
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (sortRef.current && !sortRef.current.contains(e.target)) {
+                setSortOpen(false);
+            }
+        };
+        const handleKey = (e) => {
+            if (e.key === 'Escape') setSortOpen(false);
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKey);
+        };
+    }, []);
+
     const filters = [
         { id: 'tous', label: 'Tous' },
         { id: 'nouveautes', label: 'Nouveautés' },
-        { id: 'recommandes', label: 'Recommandés' },
+        { id: 'disponibles', label: 'En stock' },
     ];
 
     const getNumericPrice = (p) => {
@@ -39,17 +65,18 @@ export default function Boutique() {
     };
 
     const displayedProducts = products
-        .filter((p) => activeFilter === 'tous' || (activeFilter === 'nouveautes' && p.isNew) || activeFilter === 'recommandes')
+        .filter((p) => {
+            if (activeFilter === 'nouveautes') return p.isNew;
+            if (activeFilter === 'disponibles') return p.stock !== false;
+            return true;
+        })
         .sort((a, b) => {
             if (sortBy === 'prix-asc') return getNumericPrice(a) - getNumericPrice(b);
             if (sortBy === 'prix-desc') return getNumericPrice(b) - getNumericPrice(a);
             return 0;
         });
 
-    const COLUMNS = 4;
-    const ROWS = 2;
-    const ITEMS_PER_PAGE = COLUMNS * ROWS;
-
+    const ITEMS_PER_PAGE = 9;
     const [currentPage, setCurrentPage] = useState(1);
     const collectionRef = useRef(null);
 
@@ -80,112 +107,153 @@ export default function Boutique() {
                 title="Notre Boutique & Collection"
                 description="Parcourez notre collection exclusive de montres de prestige : modèles automatiques, sport-chic et chronographes au juste prix."
             />
+
             <section className="cl-innerhero">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Notre<span> Boutique</span></h1>
                 </div>
             </section>
 
-            <section className="cl-filterbar">
-                <div className="container cl-filterbar-inner">
-                    <div className="cl-filterbar-left">
-                        <button className="cl-filterbar-trigger" type="button">
-                            <FiSliders className="cl-filterbar-icon" />
-                            <span>Filtrer</span>
-                        </button>
+            <section className="cl-collection cl-boutique" ref={collectionRef}>
+                <div className="container">
+                    {/* En-tête éditorial DA */}
+                    <div className="cl-sec-head">
+                        <span className="cl-sec-num">01</span>
+                        <div className="cl-sec-body">
+                            <h2 className="cl-sec-title">Notre <span>collection</span></h2>
+                        </div>
+                        <span className="cl-sec-count">
+                            {String(displayedProducts.length).padStart(2, '0')} modèle{displayedProducts.length > 1 ? 's' : ''}
+                        </span>
+                    </div>
 
-                        <span className="cl-filterbar-divider" aria-hidden="true"></span>
+                    
 
-                        <div className="cl-filterbar-pills">
+                    {/* Barre de filtrage minimaliste (aérée, non collée à la cover) */}
+                    <div className="cl-boutique-toolbar">
+                        <div className="cl-filter-tabs" role="tablist" aria-label="Filtrer les montres">
                             {filters.map((f) => (
                                 <button
                                     key={f.id}
                                     type="button"
-                                    className={`cl-filterbar-pill ${activeFilter === f.id ? 'active' : ''}`}
+                                    role="tab"
+                                    aria-selected={activeFilter === f.id}
+                                    className={`cl-filter-tab ${activeFilter === f.id ? 'active' : ''}`}
                                     onClick={() => setActiveFilter(f.id)}
                                 >
                                     {f.label}
                                 </button>
                             ))}
                         </div>
-                    </div>
 
-                    <div className="cl-filterbar-right">
-                        <span className="cl-filterbar-sortlabel">
-                            <TbArrowsSort className="cl-filterbar-icon" />
-                            Trier par
-                        </span>
+                        <div className={`cl-filter-sort ${sortOpen ? 'is-open' : ''}`} ref={sortRef}>
+                            <button
+                                type="button"
+                                className="cl-filter-sort-trigger"
+                                onClick={() => setSortOpen((prev) => !prev)}
+                                aria-expanded={sortOpen}
+                                aria-haspopup="listbox"
+                            >
+                                <LuArrowUpDown className="cl-filter-sort-icon" strokeWidth={1.5} />
+                                <span>{activeSortLabel}</span>
+                                <LuChevronDown className="cl-filter-sort-chevron" strokeWidth={1.6} />
+                            </button>
 
-                        <div className="cl-filterbar-select">
-                            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-                                <option value="recommandes">Recommandés</option>
-                                <option value="nouveautes">Nouveautés</option>
-                                <option value="prix-asc">Prix croissant</option>
-                                <option value="prix-desc">Prix décroissant</option>
-                            </select>
-                            <FiChevronDown />
+                            {sortOpen && (
+                                <ul className="cl-filter-sort-menu" role="listbox">
+                                    {sortOptions.map((opt) => (
+                                        <li key={opt.id}>
+                                            <button
+                                                type="button"
+                                                role="option"
+                                                aria-selected={sortBy === opt.id}
+                                                className={`cl-filter-sort-option ${sortBy === opt.id ? 'active' : ''}`}
+                                                onClick={() => {
+                                                    setSortBy(opt.id);
+                                                    setSortOpen(false);
+                                                }}
+                                            >
+                                                <span>{opt.label}</span>
+                                                {sortBy === opt.id && <LuCheck strokeWidth={2} />}
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </div>
                     </div>
-                </div>
-            </section>
 
-            <section className="cl-collection" ref={collectionRef}>
-                <div className="container">
-                    <div className="cl-collection-grid">
-                        {paginatedProducts.map((p) => (
-                            <div
-                                className="cl-product-card"
-                                key={p.id}
-                                onClick={() => handleProductClick(p.id)}
+                    {/* Grille produits */}
+                    {paginatedProducts.length === 0 ? (
+                        <div className="cl-boutique-empty">
+                            <p>Aucun modèle disponible pour ce filtre.</p>
+                            <button
+                                type="button"
+                                className="btn-secondary"
+                                onClick={() => setActiveFilter('tous')}
                             >
-                                <div className="cl-product-img-wrap">
-                                    <div className="cl-product-cutout">
-                                        <span className={`cl-product-badge ${p.stock === false ? 'is-out' : ''}`}>
-                                            {p.stock === false ? 'Épuisé' : p.isNew ? 'Nouveau' : 'En stock'}
-                                        </span>
+                                Voir toute la collection
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="cl-collection-grid">
+                            {paginatedProducts.map((p) => (
+                                <div
+                                    className="cl-product-card"
+                                    key={p.id}
+                                    onClick={() => handleProductClick(p.id)}
+                                >
+                                    <div className="cl-product-img-wrap">
+                                        <div className="cl-product-cutout">
+                                            <span className={`cl-product-badge ${p.stock === false ? 'is-out' : ''}`}>
+                                                {p.stock === false ? 'Épuisé' : p.isNew ? 'Nouveau' : 'En stock'}
+                                            </span>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className={`cl-product-heart ${isItemInWishlist(p.id) ? 'is-active' : ''}`}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                dispatch(toggleWishlist(p));
+                                            }}
+                                            aria-label={isItemInWishlist(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
+                                        >
+                                            {isItemInWishlist(p.id) ? (
+                                                <FaHeart className="i" />
+                                            ) : (
+                                                <CiHeart className="i" />
+                                            )}
+                                        </button>
+
+                                        <img src={p.img} alt={p.name} className="cl-product-img" />
+
+                                        <button
+                                            type="button"
+                                            className="cl-product-cart-btn"
+                                            aria-label="Ajouter au panier"
+                                            disabled={p.stock === false}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                dispatch(addToCart(p));
+                                            }}
+                                        >
+                                            <CiShoppingBasket className="i" />
+                                        </button>
                                     </div>
 
-                                    <button
-                                        type="button"
-                                        className={`cl-product-heart ${isItemInWishlist(p.id) ? 'is-active' : ''}`}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            dispatch(toggleWishlist(p));
-                                        }}
-                                        aria-label={isItemInWishlist(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
-                                    >
-                                        {isItemInWishlist(p.id) ? (
-                                            <FaHeart className="i" />
-                                        ) : (
-                                            <CiHeart className="i" />
-                                        )}
-                                    </button>
-
-                                    <img src={p.img} alt={p.name} className="cl-product-img" />
-
-                                    <button
-                                        type="button"
-                                        className="cl-product-cart-btn"
-                                        aria-label="Ajouter au panier"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            dispatch(addToCart(p));
-                                        }}
-                                    >
-                                        <CiShoppingBasket className="i" />
-                                    </button>
+                                    <div className="cl-product-info">
+                                        <h3 className="cl-product-name">{p.name}</h3>
+                                        <span className="cl-product-price">
+                                            {typeof p.price === 'number' ? p.price.toLocaleString('fr-FR') : p.price} XOF
+                                        </span>
+                                    </div>
                                 </div>
+                            ))}
+                        </div>
+                    )}
 
-                                <div className="cl-product-info">
-                                    <h3 className="cl-product-name">{p.name}</h3>
-                                    <span className="cl-product-price">
-                                        {typeof p.price === 'number' ? p.price.toLocaleString('fr-FR') : p.price} XOF
-                                    </span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-
+                    {/* Pagination circulaire épurée */}
                     {totalPages > 1 && (
                         <nav className="cl-pagination" aria-label="Pagination">
                             <button
@@ -195,7 +263,7 @@ export default function Boutique() {
                                 disabled={currentPage === 1}
                                 aria-label="Page précédente"
                             >
-                                <HiOutlineChevronLeft />
+                                <LuChevronLeft strokeWidth={1.6} />
                             </button>
 
                             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
@@ -217,7 +285,7 @@ export default function Boutique() {
                                 disabled={currentPage === totalPages}
                                 aria-label="Page suivante"
                             >
-                                <HiOutlineChevronRight />
+                                <LuChevronRight strokeWidth={1.6} />
                             </button>
                         </nav>
                     )}
