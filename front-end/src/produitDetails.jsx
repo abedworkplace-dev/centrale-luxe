@@ -2,8 +2,9 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import { CiShoppingBasket, CiHeart } from "react-icons/ci";
-import { FaHeart } from "react-icons/fa"; // <--- Ajout de l'icône de cœur plein
-import { FiShield, FiTruck, FiRefreshCw, FiSearch } from 'react-icons/fi';
+import { FaHeart } from "react-icons/fa";
+import { FiShield, FiTruck, FiRefreshCw } from 'react-icons/fi';
+import { HiArrowTurnDownRight } from "react-icons/hi2";
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectCurrentProduct, selectAllProducts, setSelectedProduct } from './redux/productSlice';
@@ -18,24 +19,20 @@ export default function ProduitDetails() {
   const product = useSelector(selectCurrentProduct);
   const allProducts = useSelector(selectAllProducts);
   const wishlistItems = useSelector(selectWishlistItems);
-  
-  // Vérifie si un produit donné est dans les favoris
+
   const isInWishlist = useSelector(selectIsInWishlist(product.id));
   const isItemInWishlist = (id) => wishlistItems.some((item) => item.id === id);
 
   const imagesList = product.images && product.images.length > 0 ? product.images : [product.img];
 
-  // État de la grande image affichée
   const [currentDisplayImg, setCurrentDisplayImg] = useState(product.img);
   const [activeThumbIndex, setActiveThumbIndex] = useState(0);
 
-  // Valeurs sélectionnées
   const initialBraceletLabel = product.bracelets ? (product.bracelets[0]?.label || product.bracelets[0]) : 'Acier Doré';
   const [selectedBracelet, setSelectedBracelet] = useState(initialBraceletLabel);
   const [selectedColor, setSelectedColor] = useState(product.colors ? product.colors[0]?.id : '');
   const [quantity, setQuantity] = useState(1);
 
-  // Synchronisation lors du changement de produit
   useEffect(() => {
     setCurrentDisplayImg(product.img);
     setActiveThumbIndex(0);
@@ -45,7 +42,6 @@ export default function ProduitDetails() {
     setQuantity(1);
   }, [product.id, product.img]);
 
-  // Clic sur une COULEUR -> Change la grande image + synchronise le bracelet
   const handleColorClick = (colorObj) => {
     setSelectedColor(colorObj.id);
     if (colorObj.img) {
@@ -60,7 +56,6 @@ export default function ProduitDetails() {
     }
   };
 
-  // Clic sur un BRACELET -> Change la grande image + synchronise la couleur
   const handleBraceletClick = (braceletObj) => {
     const label = braceletObj.label || braceletObj;
     const img = braceletObj.img || (label.toLowerCase().includes('doré') || label.toLowerCase().includes('or') ? product.img : imagesList[1] || product.img);
@@ -78,7 +73,6 @@ export default function ProduitDetails() {
     }
   };
 
-  // Clic sur une MINIATURE -> Change la grande image + synchronise couleur & bracelet
   const handleThumbClick = (imgSrc, index) => {
     setActiveThumbIndex(index);
     setCurrentDisplayImg(imgSrc);
@@ -106,16 +100,16 @@ export default function ProduitDetails() {
     navigate('/panier');
   };
 
-  const similarProducts = allProducts.filter(p => p.id !== product.id).slice(0, 4);
+  const similarProducts = allProducts.filter(p => p.id !== product.id).slice(0, 3);
 
   return (
     <div>
-      <SEO 
-      title={`${product.name} - ${typeof product.price === 'number' ? product.price.toLocaleString('fr-FR') : product.price} XOF`}
-      description={product.description || `Découvrez la montre de luxe ${product.name} chez Central Luxe. Finition soignée, garantie 2 ans et livraison offerte partout au Bénin.`}
-      image={currentDisplayImg || product.img}
-      type="product"
-    />
+      <SEO
+        title={`${product.name} - ${typeof product.price === 'number' ? product.price.toLocaleString('fr-FR') : product.price} XOF`}
+        description={product.description || `Découvrez la montre de luxe ${product.name} chez Central Luxe. Finition soignée, garantie 2 ans et livraison offerte partout au Bénin.`}
+        image={currentDisplayImg || product.img}
+        type="product"
+      />
       <section>
         <div className="container cl-pdp">
           <div className="cl-pdp-gallery">
@@ -136,11 +130,7 @@ export default function ProduitDetails() {
             )}
 
             <div className="cl-pdp-main">
-              <span className="cl-pdp-badge">−15%</span>
               <img src={currentDisplayImg} alt={product.name} />
-              <button className="cl-pdp-zoom" aria-label="Zoomer">
-                <FiSearch />
-              </button>
             </div>
           </div>
 
@@ -170,7 +160,6 @@ export default function ProduitDetails() {
               </div>
             </div>
 
-            {/* Pastilles de couleur */}
             {product.colors && product.colors.length > 0 && (
               <div className="cl-pdp-option">
                 <p className="cl-pdp-option-label">Couleurs disponibles</p>
@@ -191,7 +180,6 @@ export default function ProduitDetails() {
               </div>
             )}
 
-            {/* Boutons Bracelet */}
             {product.bracelets && product.bracelets.length > 0 && (
               <div className="cl-pdp-option">
                 <p className="cl-pdp-option-label">Bracelet</p>
@@ -237,7 +225,6 @@ export default function ProduitDetails() {
               </button>
             </div>
 
-            {/* Bouton Favoris avec bascule d'icône exacte comme sur Home */}
             <button
               type="button"
               className="cl-pdp-wishlist"
@@ -255,12 +242,16 @@ export default function ProduitDetails() {
         </div>
       </section>
 
-      {/* Montres similaires avec bascule d'icône également */}
       <section className="cl-collection">
         <div className="container">
-          <div className='title-page'>
-            <h2 className="cl-section-title">Montres Similaires</h2>
-            <p className="cl-section-sub-title">Prolongez l’élégance avec des modèles qui vous ressemblent</p>
+          <div className="cl-sec-head">
+            <span className="cl-sec-num">01</span>
+            <div className="cl-sec-body">
+              <h2 className="cl-sec-title">Montres <span>similaires</span></h2>
+            </div>
+            <Link to="/boutique" className="cl-sec-link">
+              Tout voir <HiArrowTurnDownRight />
+            </Link>
           </div>
 
           <div className="cl-collection-grid">
@@ -274,10 +265,15 @@ export default function ProduitDetails() {
                 }}
               >
                 <div className="cl-product-img-wrap">
-                  {p.isNew && <span className="cl-product-badge">New</span>}
+                  <div className="cl-product-cutout">
+                    <span className={`cl-product-badge ${p.stock === false ? 'is-out' : ''}`}>
+                      {p.stock === false ? 'Épuisé' : p.isNew ? 'Nouveau' : 'En stock'}
+                    </span>
+                  </div>
+
                   <button
                     type="button"
-                    className="cl-product-heart"
+                    className={`cl-product-heart ${isItemInWishlist(p.id) ? 'is-active' : ''}`}
                     onClick={(e) => {
                       e.stopPropagation();
                       dispatch(toggleWishlist(p));
@@ -285,42 +281,33 @@ export default function ProduitDetails() {
                     aria-label={isItemInWishlist(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
                   >
                     {isItemInWishlist(p.id) ? (
-                      <FaHeart className="i" style={{ color: '#c87d08' }} />
+                      <FaHeart className="i" />
                     ) : (
                       <CiHeart className="i" />
                     )}
                   </button>
+
                   <img src={p.img} alt={p.name} className="cl-product-img" />
+
+                  <button
+                    type="button"
+                    className="cl-product-cart-btn"
+                    aria-label="Ajouter au panier"
+                    disabled={p.stock === false}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dispatch(addToCart(p));
+                    }}
+                  >
+                    <CiShoppingBasket className="i" />
+                  </button>
                 </div>
 
                 <div className="cl-product-info">
                   <h3 className="cl-product-name">{p.name}</h3>
-                  <span className="cl-product-price">{p.price.toLocaleString('fr-FR')} XOF</span>
-
-                  <div className="cl-product-actions">
-                    <button
-                      type="button"
-                      className="cl-product-discover"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        dispatch(setSelectedProduct(p.id));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                    >
-                      Découvrir
-                    </button>
-                    <button
-                      type="button"
-                      className="cl-product-cart-btn"
-                      aria-label="Ajouter au panier"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        dispatch(addToCart(p));
-                      }}
-                    >
-                      <CiShoppingBasket className="i" />
-                    </button>
-                  </div>
+                  <span className="cl-product-price">
+                    {typeof p.price === 'number' ? p.price.toLocaleString('fr-FR') : p.price} XOF
+                  </span>
                 </div>
               </div>
             ))}
@@ -328,5 +315,5 @@ export default function ProduitDetails() {
         </div>
       </section>
     </div>
-  )
+  );
 }

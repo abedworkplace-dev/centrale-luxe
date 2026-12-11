@@ -3640,45 +3640,36 @@ header.scrolled .cl-menu {
 
 /* Panier vide */
 .cl-cart-empty {
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 60px 28px;
+  padding: 60px 0;
   text-align: center;
-  background: #f9f8f5;
-  border: 1px solid rgba(20, 18, 16, 0.08);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  color: rgba(0, 0, 0, 0.6);
 }
 
-.cl-cart-empty-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #fbefe0;
-  border: 1px solid rgba(200, 125, 8, 0.25);
-  color: #c87d08;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  margin-bottom: 18px;
-}
 
-.cl-cart-empty h3 {
-  font-size: 23px;
-  font-weight: 600;
-  color: #141210;
-  margin: 0 0 8px;
-}
-
-.cl-cart-empty p {
+.cl-cart-empty-btn {
+  width: fit-content;
+  display: inline-block;
+  margin-top: 16px;
+  padding: 16px 28px;
+  background: #c87d08;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
   font-size: 15px;
-  line-height: 1.6;
-  color: rgba(20, 18, 16, 0.65);
-  margin: 0 0 26px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  cursor: pointer;
 }
+
+.cl-cart-checkout-primary:disabled,
+.cl-cart-promo-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
 
 /* Modal Checkout Split Luxe (2 sections) */
 .cl-modal-overlay {

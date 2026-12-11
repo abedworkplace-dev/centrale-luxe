@@ -1121,9 +1121,7 @@
         padding-bottom: 14px;
     }
 
-    .cl-cart-title {
-        font-size: 24px;
-    }
+
 
     .cl-cart-title sup {
         font-size: 15px;
@@ -1136,29 +1134,12 @@
         padding: 20px 0;
     }
 
-    .cl-cart-item-img {
-        width: 76px;
-        height: 76px;
-        border-radius: 12px;
-    }
-
     .cl-cart-item-body {
         flex: 1;
         min-width: 0;
         padding-right: 34px;
     }
 
-    .cl-cart-item-tag {
-        font-size: 9.5px;
-        padding: 2px 8px;
-        margin-bottom: 6px;
-    }
-
-    .cl-cart-item-name {
-        font-size: 15px;
-        line-height: 1.35;
-        margin-bottom: 10px;
-    }
 
     .cl-cart-item-variants {
         gap: 8px;
@@ -1340,6 +1321,11 @@
 
     .cl-checkout-submit {
         margin: 6px auto 0;
+    }
+
+    .cl-cart-empty {
+        padding: 40px 0;
+        font-size: 14px;
     }
 
     /* --- Boutons & États vides (Favoris) --- */

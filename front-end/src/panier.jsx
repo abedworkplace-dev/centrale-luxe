@@ -175,27 +175,13 @@ export default function Panier() {
 
             <section className="cl-cart-section">
                 <div className="container">
-
-
-                    {cartItems.length === 0 ? (
-                        <div className="cl-cart-empty">
-                            <span className="cl-cart-empty-icon" aria-hidden="true">
-                                <LuShoppingBag strokeWidth={1.5} />
-                            </span>
-                            <h3>Votre panier est actuellement vide</h3>
-                            <p>Découvrez notre sélection de montres et choisissez le modèle qui vous ressemble.</p>
-                            <Link to="/boutique" className="btn-secondary">
-                                Découvrir la boutique
-                                <span><LuArrowRight strokeWidth={1.6} /></span>
-                            </Link>
-                        </div>
-                    ) : (
-                        <div className="cl-cart">
-                            <div className="cl-cart-items">
-                                <div className="cl-cart-head">
-                                    <h2 className="cl-cart-title">
-                                        Panier <sup>{String(cartItems.length).padStart(2, '0')}</sup>
-                                    </h2>
+                    <div className="cl-cart">
+                        <div className="cl-cart-items">
+                            <div className="cl-cart-head">
+                                <h2 className="cl-cart-title">
+                                    Panier <sup>{String(cartItems.length).padStart(2, '0')}</sup>
+                                </h2>
+                                {cartItems.length > 0 && (
                                     <button
                                         type="button"
                                         className="cl-cart-clear"
@@ -205,9 +191,18 @@ export default function Panier() {
                                     >
                                         <FaTrashAlt />
                                     </button>
-                                </div>
+                                )}
+                            </div>
 
-                                {cartItems.map((item) => {
+                            {cartItems.length === 0 ? (
+                                <div className="cl-cart-empty">
+                                    <p>Votre panier est actuellement vide.</p>
+                                    <Link to="/boutique" className="cl-cart-empty-btn">
+                                        Découvrir la boutique
+                                    </Link>
+                                </div>
+                            ) : (
+                                cartItems.map((item) => {
                                     const currentBraceletLabel = getOptionLabel(item.bracelet);
 
                                     return (
@@ -319,71 +314,74 @@ export default function Panier() {
                                             </div>
                                         </div>
                                     );
-                                })}
-                            </div>
+                                })
+                            )}
+                        </div>
 
-                            <aside className="cl-cart-summary">
-                                <h3 className="cl-cart-summary-title">Récapitulatif</h3>
-                                <div className="cl-cart-summary-box">
-                                    <div className="cl-cart-summary-row">
-                                        <span>Articles ({String(totalItemsCount).padStart(2, '0')})</span>
-                                        <span>{subtotal.toLocaleString('fr-FR')} XOF</span>
+                        <aside className="cl-cart-summary">
+                            <h3 className="cl-cart-summary-title">Récapitulatif</h3>
+                            <div className="cl-cart-summary-box">
+                                <div className="cl-cart-summary-row">
+                                    <span>Articles ({String(totalItemsCount).padStart(2, '0')})</span>
+                                    <span>{subtotal.toLocaleString('fr-FR')} XOF</span>
+                                </div>
+                                <div className="cl-cart-summary-row">
+                                    <span>Livraison</span>
+                                    <span className="is-free">Offerte</span>
+                                </div>
+                                <div className="cl-cart-summary-row">
+                                    <span>Remise</span>
+                                    <span>{discountAmount > 0 ? `−${discountAmount.toLocaleString('fr-FR')} XOF` : '0 XOF'}</span>
+                                </div>
+
+                                <hr className="cl-cart-summary-divider" />
+
+                                <div className="cl-cart-summary-total">
+                                    <span>Total à payer</span>
+                                    <span>{total.toLocaleString('fr-FR')} XOF</span>
+                                </div>
+
+                                <div className="cl-cart-promo">
+                                    <div className="cl-cart-promo-input">
+                                        <LuTag strokeWidth={1.5} />
+                                        <input
+                                            type="text"
+                                            placeholder="Code promo (ex: LUXE10)"
+                                            value={promoInput}
+                                            onChange={(e) => setPromoInput(e.target.value)}
+                                            disabled={cartItems.length === 0}
+                                        />
                                     </div>
-                                    <div className="cl-cart-summary-row">
-                                        <span>Livraison</span>
-                                        <span className="is-free">Offerte</span>
-                                    </div>
-                                    <div className="cl-cart-summary-row">
-                                        <span>Remise</span>
-                                        <span>{discountAmount > 0 ? `−${discountAmount.toLocaleString('fr-FR')} XOF` : '0 XOF'}</span>
-                                    </div>
-
-                                    <hr className="cl-cart-summary-divider" />
-
-                                    <div className="cl-cart-summary-total">
-                                        <span>Total à payer</span>
-                                        <span>{total.toLocaleString('fr-FR')} XOF</span>
-                                    </div>
-
-                                    <div className="cl-cart-promo">
-                                        <div className="cl-cart-promo-input">
-                                            <LuTag strokeWidth={1.5} />
-                                            <input
-                                                type="text"
-                                                placeholder="Code promo (ex: LUXE10)"
-                                                value={promoInput}
-                                                onChange={(e) => setPromoInput(e.target.value)}
-                                            />
-                                        </div>
-                                        <button
-                                            type="button"
-                                            className="cl-cart-promo-btn"
-                                            onClick={handleApplyPromo}
-                                        >
-                                            Appliquer
-                                        </button>
-                                    </div>
-
-                                    {promoMessage && (
-                                        <p className={`cl-cart-promo-msg ${promoMessage.type}`}>
-                                            {promoMessage.text}
-                                        </p>
-                                    )}
-
                                     <button
                                         type="button"
-                                        className="cl-cart-checkout-primary"
-                                        onClick={() => setIsCheckoutModalOpen(true)}
+                                        className="cl-cart-promo-btn"
+                                        onClick={handleApplyPromo}
+                                        disabled={cartItems.length === 0}
                                     >
-                                        Passer la commande
+                                        Appliquer
                                     </button>
-                                    <Link to="/boutique" className="cl-cart-checkout-alt">
-                                        Continuer mes achats
-                                    </Link>
                                 </div>
-                            </aside>
-                        </div>
-                    )}
+
+                                {promoMessage && (
+                                    <p className={`cl-cart-promo-msg ${promoMessage.type}`}>
+                                        {promoMessage.text}
+                                    </p>
+                                )}
+
+                                <button
+                                    type="button"
+                                    className="cl-cart-checkout-primary"
+                                    disabled={cartItems.length === 0}
+                                    onClick={() => setIsCheckoutModalOpen(true)}
+                                >
+                                    Passer la commande
+                                </button>
+                                <Link to="/boutique" className="cl-cart-checkout-alt">
+                                    Continuer mes achats
+                                </Link>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
             </section>
 
