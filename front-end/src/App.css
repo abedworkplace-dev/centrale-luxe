@@ -1280,24 +1280,56 @@ header.scrolled .cl-menu {
 
 .cl-fidelite-stage {
   position: relative;
-  max-width: 1240px;
+  width: 100%;
+  max-width: 100%;
   min-height: 580px;
   margin: 0 auto;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
 }
 
 .cl-fidelite-center {
   position: relative;
   width: 100%;
-  max-width: 880px;
-  height: 580px;
-  margin-top: -10px;
+  max-width: 620px;
+  height: 540px;
+  margin: 0 auto;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
+}
+
+/* Coupon centré au milieu, juste à la sortie de la boîte */
+.cl-fid-coupon-wrap {
+  position: absolute;
+  bottom: 75%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.cl-fid-coupon {
+  padding: 20px 28px;
+  border-radius: 10px;
+  background: #d98a0b;
+  color: #ffffff;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  -webkit-mask-image:
+    radial-gradient(circle 8px at 0% 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 8px at 0% 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000 100%);
+  mask-composite: intersect;
 }
 
 .cl-fidelite-img {
@@ -1306,51 +1338,11 @@ header.scrolled .cl-menu {
   height: 100%;
   z-index: 2;
   background-size: contain;
-  background-position: center top;
+  background-position: center bottom;
   background-repeat: no-repeat;
-  filter: brightness(1.03) contrast(1.02);
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 45%,
-      #000000 68%,
-      rgba(0, 0, 0, 0.5) 86%,
-      transparent 100%);
-  mask-image: radial-gradient(ellipse 88% 92% at 50% 45%,
-      #000000 68%,
-      rgba(0, 0, 0, 0.5) 86%,
-      transparent 100%);
 }
 
-.cl-fidelite-center::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: linear-gradient(180deg,
-      transparent 0%,
-      transparent 86%,
-      rgba(255, 255, 255, 0.72) 94%,
-      #ffffff 100%);
-}
-
-.cl-fid-sparks {
-  position: absolute;
-  top: 222px;
-  width: 44px;
-  height: 44px;
-  z-index: 3;
-  color: #c87d08;
-  pointer-events: none;
-}
-
-.cl-fid-sparks--left {
-  left: calc(50% - 128px);
-}
-
-.cl-fid-sparks--right {
-  right: calc(50% - 128px);
-  transform: scaleX(-1);
-}
-
+/* Cartes strictement alignées sur les bords gauche et droit */
 .cl-fid-card {
   position: absolute;
   z-index: 4;
@@ -1392,17 +1384,17 @@ header.scrolled .cl-menu {
 
 .cl-fid-card--2 {
   top: 54px;
-  right: 50px;
+  right: 0;
 }
 
 .cl-fid-card--3 {
-  bottom: 56px;
-  left: 16px;
+  bottom: 54px;
+  left: 0;
 }
 
 .cl-fid-card--4 {
-  bottom: 56px;
-  right: 16px;
+  bottom: 54px;
+  right: 0;
 }
 
 .cl-fid-card--1,
@@ -4625,3 +4617,23 @@ header.scrolled .cl-menu {
   border-color: #c87d08 !important;
   color: #c87d08 !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

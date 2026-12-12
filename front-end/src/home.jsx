@@ -15,8 +15,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BsShieldCheck, BsTruck, BsHeadset, BsGem, BsArrowRight, BsPlayCircle, BsPeople, BsGeoAlt } from "react-icons/bs";
 import { HiArrowTurnDownRight } from "react-icons/hi2";
 import SEO from './seo';
-import { FaQuoteLeft, FaStar, FaHeart, FaRegHandshake } from "react-icons/fa";
 import { LuWatch, LuAward, LuPackageCheck, LuGift, LuClock, LuShoppingBag, LuRefreshCw } from "react-icons/lu";
+import { FaQuoteLeft, FaStar, FaHeart, FaRegHandshake, FaCrown } from "react-icons/fa";
 
 
 // Redux
@@ -367,7 +367,7 @@ function Home() {
                                 />
                             </div>
 
-                            
+
                         </div>
                     </div>
                 </div>
@@ -392,41 +392,14 @@ function Home() {
                     {/* Scène centrale : personne joyeuse au milieu + 4 cards animées dans l'ordre */}
                     <div className="cl-fidelite-stage">
                         <div className="cl-fidelite-center" aria-hidden="true">
-                            <svg
-                                className="cl-fid-sparks cl-fid-sparks--left"
-                                viewBox="0 0 48 48"
-                                fill="none"
-                            >
-                                <path
-                                    d="M31.6 39.3 L21.9 7.8 A3.2 3.2 0 1 1 28.1 6.2 L34.4 38.7 A1.4 1.4 0 1 1 31.6 39.3 Z"
-                                    fill="currentColor"
-                                />
-                                <path
-                                    d="M24.1 42.9 L4.9 25.1 A3.0 3.0 0 1 1 9.1 20.9 L25.9 41.1 A1.3 1.3 0 1 1 24.1 42.9 Z"
-                                    fill="currentColor"
-                                />
-                            </svg>
-
-                            <svg
-                                className="cl-fid-sparks cl-fid-sparks--right"
-                                viewBox="0 0 48 48"
-                                fill="none"
-                            >
-                                <path
-                                    d="M31.6 39.3 L21.9 7.8 A3.2 3.2 0 1 1 28.1 6.2 L34.4 38.7 A1.4 1.4 0 1 1 31.6 39.3 Z"
-                                    fill="currentColor"
-                                />
-                                <path
-                                    d="M24.1 42.9 L4.9 25.1 A3.0 3.0 0 1 1 9.1 20.9 L25.9 41.1 A1.3 1.3 0 1 1 24.1 42.9 Z"
-                                    fill="currentColor"
-                                />
-                            </svg>
+                            <div className="cl-fid-coupon-wrap">
+                                <div className="cl-fid-coupon">CODE PROMO</div>
+                            </div>
 
                             <div
                                 className="cl-fidelite-img"
                                 style={{
-                                    backgroundImage:
-                                        "url('/photo-1661860971963-e799df217d9f .png')",
+                                    backgroundImage: "url('/kdo.png')",
                                 }}
                             />
                         </div>
