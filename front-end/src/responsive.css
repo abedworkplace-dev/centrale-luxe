@@ -54,7 +54,9 @@
 
     /* --- Page Détails Produit (PDP) --- */
     .cl-pdp {
+        gap: 44px;
         margin-top: 100px;
+        padding: 60px 0;
     }
 
     .cl-pdp-gallery {
@@ -63,8 +65,19 @@
 
     .cl-pdp-thumbs {
         flex-direction: row;
+        flex-wrap: wrap;
     }
 
+    .cl-pdp-thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cl-pdp-thumb img,
+    .cl-pdp-main img {
+        object-fit: contain;
+    }
 
     /* --- Page Contact --- */
     .cl-contactus {
@@ -459,6 +472,29 @@
     }
 
 
+    /* --- Page Détails Produit (PDP) --- */
+    .cl-pdp {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 84px;
+        padding: 40px 0 60px;
+    }
+
+    .cl-pdp-gallery {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .cl-pdp-thumbs {
+        justify-content: center;
+    }
+
+    .cl-pdp-pills {
+        flex-wrap: wrap;
+    }
+
+
 }
 
 /* =========================================================
@@ -495,6 +531,40 @@
 
     .cl-modal-card {
         max-width: 100%;
+    }
+
+
+    /* --- Page Détails Produit (PDP) --- */
+    .cl-pdp {
+        gap: 30px;
+        margin-top: 78px;
+        padding: 28px 0 48px;
+    }
+
+    .cl-pdp-gallery {
+        max-width: 460px;
+    }
+
+    .cl-pdp-title {
+        font-size: 27px;
+    }
+
+    .cl-pdp-price {
+        font-size: 23px;
+    }
+
+    .cl-pdp-reassurance {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 18px 0;
+        margin-bottom: 24px;
+    }
+
+    .cl-pdp-reassurance-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
     }
 
 }
@@ -938,16 +1008,52 @@
         text-align: left;
     }
 
+
     /* --- Page Détails Produit (PDP) --- */
     .cl-pdp {
-        margin-top: 0px;
-        gap: 40px;
+        margin-top: 76px;
+        padding: 24px 0 48px;
+        gap: 32px;
+    }
+
+    .cl-pdp-gallery {
+        align-items: center;
+        gap: 14px;
+    }
+
+    .cl-pdp-main {
+        flex: none;
+        width: 82%;
+        max-width: 320px;
+        margin: 0 auto;
+        border-radius: 14px;
+    }
+
+    .cl-pdp-main img {
+        width: 72%;
+        height: 72%;
+        object-fit: contain;
+    }
+
+    .cl-pdp-thumbs {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     .cl-pdp-thumb {
         width: 54px;
         height: 54px;
         flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cl-pdp-thumb img {
+        width: 72%;
+        height: 72%;
+        object-fit: contain;
     }
 
     .cl-pdp-title {
@@ -965,8 +1071,18 @@
         margin-bottom: 20px;
     }
 
+    .cl-pdp-reassurance {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 18px 0;
+        margin-bottom: 22px;
+    }
+
     .cl-pdp-reassurance-item {
         flex-direction: column;
+        text-align: center;
+        gap: 8px;
     }
 
     .cl-pdp-reassurance-item svg {
@@ -979,6 +1095,7 @@
 
     .cl-pdp-colors {
         gap: 8px;
+        flex-wrap: wrap;
     }
 
     .cl-pdp-color-dot {
@@ -991,6 +1108,11 @@
         height: 20px;
     }
 
+    .cl-pdp-pills {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .cl-pdp-pill {
         padding: 8px 16px;
         font-size: 12.5px;
@@ -1000,11 +1122,14 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
+        margin-bottom: 16px;
     }
 
     .cl-pdp-actions input {
         width: 70px;
         height: 44px;
+        padding: 0 8px;
+        box-sizing: border-box;
         font-size: 13.5px;
     }
 
@@ -1012,10 +1137,12 @@
         height: 44px;
         padding: 10px 14px;
         font-size: 13px;
+        box-sizing: border-box;
     }
 
     .cl-pdp-btn--outline {
         flex: 1;
+        min-width: 0;
     }
 
     .cl-pdp-btn--solid {
