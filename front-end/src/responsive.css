@@ -822,7 +822,7 @@
     }
 
     .cl-fid-coupon-wrap {
-        bottom: 55%;
+        bottom: 70%;
     }
 
     .cl-fid-coupon {
@@ -896,8 +896,10 @@
     .cl-fidelite-img {
         background-size: auto 108%;
         /* force l'image à occuper toute la hauteur */
-        background-position: center bottom;
-        /* enlève le + 40px qui créait du vide en haut */
+    }
+
+    .cl-fid-coupon {
+        padding: 25px 28px;
     }
 
     .cl-fid-coupon-wrap {
