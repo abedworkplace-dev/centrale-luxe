@@ -97,7 +97,7 @@ export default function Contact() {
                 description="Contactez notre service client et conciergerie Central Luxe par message, email ou WhatsApp pour tout conseil horloger ou suivi de commande."
             />
 
-            <section className="cl-innerhero">
+            <section className="cl-innerhero cl-innerhero--contact">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Nous <span>Contacter</span></h1>
                 </div>

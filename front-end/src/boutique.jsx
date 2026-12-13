@@ -108,7 +108,7 @@ export default function Boutique() {
                 description="Parcourez notre collection exclusive de montres de prestige : modèles automatiques, sport-chic et chronographes au juste prix."
             />
 
-            <section className="cl-innerhero">
+            <section className="cl-innerhero cl-innerhero--boutique">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Notre<span> Boutique</span></h1>
                 </div>

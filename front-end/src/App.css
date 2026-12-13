@@ -750,12 +750,35 @@ header.scrolled .cl-menu {
    ========================================================= */
 .cl-innerhero {
   position: relative;
-  background:
-    linear-gradient(90deg, rgba(22, 21, 19, 0.97) 35%, rgba(22, 21, 19, 0.55) 100%),
-    url('https://images.unsplash.com/photo-1767009951341-73a7c96e1aab?w=1400&q=80&auto=format&fit=crop') right center / cover no-repeat;
+  background-image:
+    linear-gradient(90deg, rgba(22, 21, 19, 0.60) 0%, rgba(22, 21, 19, 0.5) 50%, rgba(22, 21, 19, 0.40) 100%),
+    var(--hero-bg, url('https://images.unsplash.com/photo-1767009951341-73a7c96e1aab?w=1400&q=80&auto=format&fit=crop'));
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
   min-height: 400px;
   overflow: hidden;
   padding: 80px 0 0;
+}
+
+.cl-innerhero--boutique {
+  --hero-bg: url('/boutique.jpg');
+}
+
+.cl-innerhero--contact {
+  --hero-bg: url('/contact.jpg');
+}
+
+.cl-innerhero--faq {
+  --hero-bg: url('/faq.jpg');
+}
+
+.cl-innerhero--panier {
+  --hero-bg: url('boutique.jpg');
+}
+
+.cl-innerhero--wishlist {
+  --hero-bg: url('boutique.jpg');
 }
 
 .cl-innerhero-inner {
@@ -3897,7 +3920,7 @@ header.scrolled .cl-menu {
   color: #141210;
 }
 
-.cl-checkout-field label span{
+.cl-checkout-field label span {
   color: #c87d08;
 }
 
@@ -4619,23 +4642,3 @@ header.scrolled .cl-menu {
   border-color: #c87d08 !important;
   color: #c87d08 !important;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

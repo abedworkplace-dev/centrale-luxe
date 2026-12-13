@@ -167,7 +167,7 @@ export default function Panier() {
                 description="Finalisez votre commande de montre en toute sécurité chez Central Luxe. Livraison express et soignée."
             />
 
-            <section className="cl-innerhero">
+            <section className="cl-innerhero cl-innerhero--panier">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Mon<span> Panier</span></h1>
                 </div>

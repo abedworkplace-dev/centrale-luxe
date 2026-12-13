@@ -33,7 +33,7 @@ export default function Wishlist() {
                 title="Mes Favoris"
                 description="Retrouvez toutes les montres et modèles d'exception enregistrés dans votre liste de souhaits Central Luxe."
             />
-            <section className="cl-innerhero">
+            <section className="cl-innerhero cl-innerhero--wishlist">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Mes<span> Favoris</span></h1>
                 </div>

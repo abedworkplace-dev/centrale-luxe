@@ -65,7 +65,7 @@ export default function Faq() {
                 description="Livraison au Bénin, paiement à la réception, garantie 2 ans, retours sous 30 jours et suivi de commande : toutes les réponses à vos questions Central Luxe."
             />
 
-            <section className="cl-innerhero">
+            <section className="cl-innerhero cl-innerhero--faq">
                 <div className="container cl-innerhero-inner">
                     <h1 className="cl-innerhero-title">Questions<span> Fréquentes</span></h1>
                 </div>

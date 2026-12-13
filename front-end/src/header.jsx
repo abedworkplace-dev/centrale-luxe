@@ -8,6 +8,7 @@ import { HiBars3CenterLeft, HiXMark } from "react-icons/hi2";
 import { useSelector } from 'react-redux';
 import { selectCartCount } from './redux/cartSlice';
 import { selectWishlistCount } from './redux/wishlistSlice';
+import { FaWhatsapp } from "react-icons/fa";
 
 const links = [
     { to: '/', label: 'Notre Maison', end: true },
@@ -139,8 +140,8 @@ export default function Header() {
                 </nav>
 
                 <a href="https://wa.me/message/R4PMXGWSUYASJ1" target="_blank" rel="noreferrer" className="cl-mobile-cta">
-                    <BsHeadset />
-                    <span>Nous contacter</span>
+                    <FaWhatsapp />
+                    <span>Discuter sur WhatsApp</span>
                 </a>
             </div>
 
