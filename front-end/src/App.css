@@ -774,11 +774,11 @@ header.scrolled .cl-menu {
 }
 
 .cl-innerhero--panier {
-  --hero-bg: url('boutique.jpg');
+   --hero-bg: url('/boutique.jpg');
 }
 
 .cl-innerhero--wishlist {
-  --hero-bg: url('boutique.jpg');
+   --hero-bg: url('/boutique.jpg');
 }
 
 .cl-innerhero-inner {
